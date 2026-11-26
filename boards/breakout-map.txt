@@ -1,0 +1,67 @@
+# breakout-map.txt - the ATF1504AS breakout board, DIP 40 socket -> TQFP44.
+#
+# Board support for `board breakout` in a `<top>.pins`. Read by
+# synth/atf15xx/pinsfile.py; every tool that needs it goes through there.
+#
+#   <DIP>   <TQFP44>   <label>
+#
+# The label is mostly for people. Three parts of it are read: `GND`/`VCC`/`OSC` 
+# set the pin's # kind, and a label containing TDI/TMS/TDO/TCK is left undriven
+# by the socket test while the JTAG cable is attached (logicic.py). Keep those 
+# intact.
+#
+#   IO<n>   an I/O pad with a macrocell behind it: in, out, or io.
+#   IN<n>   an input-only pad, NO macrocell (TQFP 37, 38, 39, 40). It feeds the
+#           array and its global net; the fitter refuses an output on it
+#           ("pin 40 is not a drivable I/O pad").
+#   /...    the pad's dedicated function. TDI/TMS/TCK/TDO pads are reserved for
+#           JTAG by this flow; PD1/PD2 act only with `set pd1|pd2 on`. Each of
+#           the three global clock nets can take any of the three clock pads.
+#
+# A comma-separated device field is a power rail. The trailing `*` on DIP 39 is
+# the footnote at the bottom: OSC and GCLK1 are the same TQFP pin, joined by a
+# cuttable jumper, which is what makes DIP 38 an active driver too.
+
+1               35          IO35/GCLK3
+2               38          IN38/OE1
+3               39          IN39/GCLR
+4               40          IN40/OE2/GCLK2
+5               42          IO42
+6               43          IO43
+7               44          IO44
+8               2           IO2
+9               3           IO3
+10              5           IO5/PD1
+11              6           IO6
+12              8           IO8
+13              11          IO11
+14              10          IO10
+15              12          IO12
+16              13          IO13
+17              14          IO14
+18              15          IO15
+19              18          IO18
+20              4,16,24,36  GND
+
+21              1           IO1/TDI
+22              7           IO7/TMS
+23              32          IO32/TDO
+24              26          IO26/TCK
+25              19          IO19/PD2
+26              20          IO20
+27              21          IO21
+28              22          IO22
+29              23          IO23
+30              25          IO25
+31              27          IO27
+32              28          IO28
+33              30          IO30
+34              31          IO31
+35              33          IO33
+36              34          IO34
+37              4,16,24,36  GND
+38              37          IN37/GCLK1
+39              37*         OSC
+40              9,17,29,41  VCC
+
+# * OSC and GCLK1 are connected via a cuttable jumper.

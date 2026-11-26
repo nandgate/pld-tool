@@ -1,0 +1,36 @@
+# stepper.pins - pin specification.
+#
+# Every pin is reachable in the TL866 socket, so the host controls the clock
+# and reset and observes all twelve outputs.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+
+# --- host-driven global-network inputs ------------------------------------
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+CLK        4   clk              #  -   GCLK2 (dedicated, input-only)
+RSTn       3   clr              #  -   CLR (dedicated, input-only)
+
+# --- counter bits, ascending physical pin order ---------------------------
+Q0         5   out              #  A
+Q1        17   out              #  B
+Q2        30   out              #  C
+Q3        33   out              #  D
+Q4         6   out              #  A
+Q5        18   out              #  B
+Q6        29   out              #  C
+Q7        32   out              #  D
+
+# --- derived flags --------------------------------------------------------
+F0         7   out              #  A
+F1        28   out              #  C
+F2        31   out              #  D
+F3         8   out              #  A

@@ -1,0 +1,706 @@
+{
+ "creator": "atf-fit words.py",
+ "modules": {
+  "ptce": {
+   "attributes": {
+    "top": "00000000000000000000000000000001",
+    "src": "ptce.v:16.1-23.10"
+   },
+   "ports": {
+    "clk": {
+     "direction": "input",
+     "bits": [
+      2
+     ]
+    },
+    "rstn": {
+     "direction": "input",
+     "bits": [
+      3
+     ]
+    },
+    "en": {
+     "direction": "input",
+     "bits": [
+      4
+     ]
+    },
+    "din": {
+     "direction": "input",
+     "bits": [
+      5
+     ]
+    },
+    "q": {
+     "direction": "output",
+     "bits": [
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "cells": {
+    "$w$and$1": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000010",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "1010"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       4,
+       5
+      ],
+      "Y": [
+       10
+      ]
+     }
+    },
+    "$w$and$2": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000010",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "0110"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       6,
+       4
+      ],
+      "Y": [
+       11
+      ]
+     }
+    },
+    "$w$or$3": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000010",
+      "DEPTH": "00000000000000000000000000000010",
+      "TABLE": "10000010"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       10,
+       11
+      ],
+      "Y": [
+       12
+      ]
+     }
+    },
+    "$w$rstn$4": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000001",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "01"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       3
+      ],
+      "Y": [
+       13
+      ]
+     }
+    },
+    "$w$ff$$auto$ff.cc:266:slice$6$0": {
+     "hide_name": 1,
+     "type": "$_DFFE_PP0P_",
+     "parameters": {},
+     "attributes": {},
+     "port_directions": {
+      "C": "input",
+      "D": "input",
+      "Q": "output",
+      "E": "input",
+      "R": "input"
+     },
+     "connections": {
+      "C": [
+       2
+      ],
+      "D": [
+       12
+      ],
+      "Q": [
+       6
+      ],
+      "E": [
+       4
+      ],
+      "R": [
+       13
+      ]
+     }
+    },
+    "$w$and$5": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000010",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "1010"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       4,
+       6
+      ],
+      "Y": [
+       14
+      ]
+     }
+    },
+    "$w$and$6": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000010",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "0110"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       7,
+       4
+      ],
+      "Y": [
+       15
+      ]
+     }
+    },
+    "$w$or$7": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000010",
+      "DEPTH": "00000000000000000000000000000010",
+      "TABLE": "10000010"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       14,
+       15
+      ],
+      "Y": [
+       16
+      ]
+     }
+    },
+    "$w$rstn$8": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000001",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "01"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       3
+      ],
+      "Y": [
+       17
+      ]
+     }
+    },
+    "$w$ff$$auto$ff.cc:266:slice$6$1": {
+     "hide_name": 1,
+     "type": "$_DFFE_PP0P_",
+     "parameters": {},
+     "attributes": {},
+     "port_directions": {
+      "C": "input",
+      "D": "input",
+      "Q": "output",
+      "E": "input",
+      "R": "input"
+     },
+     "connections": {
+      "C": [
+       2
+      ],
+      "D": [
+       16
+      ],
+      "Q": [
+       7
+      ],
+      "E": [
+       4
+      ],
+      "R": [
+       17
+      ]
+     }
+    },
+    "$w$and$9": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000010",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "1010"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       4,
+       7
+      ],
+      "Y": [
+       18
+      ]
+     }
+    },
+    "$w$and$10": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000010",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "0110"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       8,
+       4
+      ],
+      "Y": [
+       19
+      ]
+     }
+    },
+    "$w$or$11": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000010",
+      "DEPTH": "00000000000000000000000000000010",
+      "TABLE": "10000010"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       18,
+       19
+      ],
+      "Y": [
+       20
+      ]
+     }
+    },
+    "$w$rstn$12": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000001",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "01"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       3
+      ],
+      "Y": [
+       21
+      ]
+     }
+    },
+    "$w$ff$$auto$ff.cc:266:slice$6$2": {
+     "hide_name": 1,
+     "type": "$_DFFE_PP0P_",
+     "parameters": {},
+     "attributes": {},
+     "port_directions": {
+      "C": "input",
+      "D": "input",
+      "Q": "output",
+      "E": "input",
+      "R": "input"
+     },
+     "connections": {
+      "C": [
+       2
+      ],
+      "D": [
+       20
+      ],
+      "Q": [
+       8
+      ],
+      "E": [
+       4
+      ],
+      "R": [
+       21
+      ]
+     }
+    },
+    "$w$and$13": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000010",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "1010"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       4,
+       8
+      ],
+      "Y": [
+       22
+      ]
+     }
+    },
+    "$w$and$14": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000010",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "0110"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       9,
+       4
+      ],
+      "Y": [
+       23
+      ]
+     }
+    },
+    "$w$or$15": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000010",
+      "DEPTH": "00000000000000000000000000000010",
+      "TABLE": "10000010"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       22,
+       23
+      ],
+      "Y": [
+       24
+      ]
+     }
+    },
+    "$w$rstn$16": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000001",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "01"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       3
+      ],
+      "Y": [
+       25
+      ]
+     }
+    },
+    "$w$ff$$auto$ff.cc:266:slice$6$3": {
+     "hide_name": 1,
+     "type": "$_DFFE_PP0P_",
+     "parameters": {},
+     "attributes": {},
+     "port_directions": {
+      "C": "input",
+      "D": "input",
+      "Q": "output",
+      "E": "input",
+      "R": "input"
+     },
+     "connections": {
+      "C": [
+       2
+      ],
+      "D": [
+       24
+      ],
+      "Q": [
+       9
+      ],
+      "E": [
+       4
+      ],
+      "R": [
+       25
+      ]
+     }
+    }
+   },
+   "netnames": {
+    "$w$and$1$y": {
+     "hide_name": 1,
+     "bits": [
+      10
+     ],
+     "attributes": {}
+    },
+    "$w$and$2$y": {
+     "hide_name": 1,
+     "bits": [
+      11
+     ],
+     "attributes": {}
+    },
+    "$w$or$3$y": {
+     "hide_name": 1,
+     "bits": [
+      12
+     ],
+     "attributes": {}
+    },
+    "$w$rstn$4$y": {
+     "hide_name": 1,
+     "bits": [
+      13
+     ],
+     "attributes": {}
+    },
+    "$w$and$5$y": {
+     "hide_name": 1,
+     "bits": [
+      14
+     ],
+     "attributes": {}
+    },
+    "$w$and$6$y": {
+     "hide_name": 1,
+     "bits": [
+      15
+     ],
+     "attributes": {}
+    },
+    "$w$or$7$y": {
+     "hide_name": 1,
+     "bits": [
+      16
+     ],
+     "attributes": {}
+    },
+    "$w$rstn$8$y": {
+     "hide_name": 1,
+     "bits": [
+      17
+     ],
+     "attributes": {}
+    },
+    "$w$and$9$y": {
+     "hide_name": 1,
+     "bits": [
+      18
+     ],
+     "attributes": {}
+    },
+    "$w$and$10$y": {
+     "hide_name": 1,
+     "bits": [
+      19
+     ],
+     "attributes": {}
+    },
+    "$w$or$11$y": {
+     "hide_name": 1,
+     "bits": [
+      20
+     ],
+     "attributes": {}
+    },
+    "$w$rstn$12$y": {
+     "hide_name": 1,
+     "bits": [
+      21
+     ],
+     "attributes": {}
+    },
+    "$w$and$13$y": {
+     "hide_name": 1,
+     "bits": [
+      22
+     ],
+     "attributes": {}
+    },
+    "$w$and$14$y": {
+     "hide_name": 1,
+     "bits": [
+      23
+     ],
+     "attributes": {}
+    },
+    "$w$or$15$y": {
+     "hide_name": 1,
+     "bits": [
+      24
+     ],
+     "attributes": {}
+    },
+    "$w$rstn$16$y": {
+     "hide_name": 1,
+     "bits": [
+      25
+     ],
+     "attributes": {}
+    },
+    "clk": {
+     "hide_name": 0,
+     "bits": [
+      2
+     ],
+     "attributes": {
+      "src": "ptce.v:16.19-16.22"
+     }
+    },
+    "din": {
+     "hide_name": 0,
+     "bits": [
+      5
+     ],
+     "attributes": {
+      "src": "ptce.v:16.52-16.55"
+     }
+    },
+    "en": {
+     "hide_name": 0,
+     "bits": [
+      4
+     ],
+     "attributes": {
+      "src": "ptce.v:16.42-16.44"
+     }
+    },
+    "q": {
+     "hide_name": 0,
+     "bits": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "attributes": {
+      "src": "ptce.v:16.70-16.71"
+     }
+    },
+    "rstn": {
+     "hide_name": 0,
+     "bits": [
+      3
+     ],
+     "attributes": {
+      "src": "ptce.v:16.30-16.34"
+     }
+    },
+    "sr": {
+     "hide_name": 0,
+     "bits": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "attributes": {
+      "src": "ptce.v:17.15-17.17"
+     }
+    }
+   }
+  }
+ }
+}

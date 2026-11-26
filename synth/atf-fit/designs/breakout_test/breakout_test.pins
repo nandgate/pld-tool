@@ -1,0 +1,50 @@
+# breakout_test.pins - authoritative pin specification (single source of truth).
+#
+# Device/package are toolchain constants (ATF1504AS / TQFP44); not set here.
+# pinspec.py translates this into build/breakout_test.{pin,fitargs,pinspec.vh}.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]      a pin
+#   set <option> <value>                          a device-global option
+#
+# role (REQUIRED): in | out | io | clk | clr
+# attr (opt-in)  : pullup | opencol | schmitt | lowpower
+#
+# The count of `out` rows defines NUM_IO (PINSPEC_NUM_OUT) used by the RTL.
+
+# --- global-network inputs (validated against the dedicated pins) ---
+CLK    37  clk
+RSTn   39  clr
+
+# --- walk outputs: tristate outputs, physical pin order (lowest pin first) ---
+O_0     2  out
+O_1     3  out
+O_2     5  out
+O_3     6  out
+O_4     8  out
+O_5    10  out
+O_6    11  out
+O_7    12  out
+O_8    13  out
+O_9    14  out
+O_10   15  out
+O_11   18  out
+O_12   19  out
+O_13   20  out
+O_14   21  out
+O_15   22  out
+O_16   23  out
+O_17   25  out
+O_18   27  out
+O_19   28  out
+O_20   30  out
+O_21   31  out
+O_22   33  out
+O_23   34  out
+O_24   35  out
+O_25   42  out
+O_26   43  out
+O_27   44  out
+
+# Device-global option examples (defaults apply when omitted):
+# set pd1 on        # power-down on pin 5 (then no signal may use pin 5)
+# set security on

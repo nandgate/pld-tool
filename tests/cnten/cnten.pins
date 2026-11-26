@@ -1,0 +1,28 @@
+# cnten.pins - pin specification.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+
+# --- control, host-driven -------------------------------------------------
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+CLK        4   clk              #  -   GCLK2 (dedicated, input-only)
+RSTn       3   clr              #  -   CLR (dedicated, input-only)
+EN         2   in               #  -   the clock enable under test
+DIN        5   in               #  A   shift-register serial input
+
+# --- observable state -----------------------------------------------------
+Q0        17   out              #  B   sr[0] <- shift reg: TAKES the PT4 enable
+Q1        30   out              #  C   sr[1]
+Q2        33   out              #  D   sr[2]
+Q3         6   out              #  A   sr[3]
+C0        18   out              #  B   cnt[0] <- counter: enable stays folded
+C1        29   out              #  C   cnt[1]
+C2        32   out              #  D   cnt[2]

@@ -1,0 +1,6 @@
+# arst — GAL22V10 registered + global async reset (mirrors oracle/arst.pld).
+clk  1  clk
+a0   2  in
+rst  3  in
+q0  14  out
+q1  15  out

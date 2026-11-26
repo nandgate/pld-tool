@@ -1,0 +1,42 @@
+# gateclk.pins - pin specification.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+
+# --- clocks and reset -----------------------------------------------------
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+GATE       5   in               #  A   the PRODUCT-TERM clock under test.
+#                                       An ORDINARY I/O pin on purpose: pins
+#                                       35/37/40 are the dedicated clock pads,
+#                                       so naming GATE anywhere else leaves the
+#                                       fitter no global net and forces PT4.
+CLK        4   clk              #  -   GCLK2 (dedicated, input-only). Clocks G,
+#                                       and is the net a clock-less register
+#                                       falls back to when its PT4 clock is lost.
+RSTn       3   clr              #  -   CLR (dedicated, input-only)
+
+# TQFP 35 is deliberately UNUSED. It is CLK3; declaring it would
+# offer the fitter a second global clock net to put GATE on.
+
+# --- cone inputs ----------------------------------------------------------
+X0         2   in               #  -   W's 4-term cone (and G's XOR)
+X1        17   in               #  B
+X2        30   in               #  C
+X3        33   in               #  D
+SIN        6   in               #  A   shift-register serial input
+
+# --- observable state -----------------------------------------------------
+S0        18   out              #  B   sr[0] <- PT clock, 1-term cone
+S1        29   out              #  C   sr[1]
+S2        32   out              #  D   sr[2]
+S3         7   out              #  A   sr[3]
+W         28   out              #  C   PT clock, FOUR-term cone
+G         31   out              #  D   GCLK2 control - must NOT move on GATE

@@ -1,0 +1,46 @@
+# fbposx.pins - pin specification.
+#
+# THE POINT OF THIS FILE: the six readers of the shared cone S are pinned into
+# FOUR DIFFERENT LOGIC BLOCKS. A pinned output's macrocell lives in its pin's
+# block, so this file - not the RTL - is what forces the shared node to be
+# reached across block boundaries.
+#
+#   Y0 A     Y1 B     Y2 C     Y3 D     Y4 A     Y5 C
+#
+# Foldback is block-local, so the packer must either replicate it per block or
+# spend a buried macrocell and reach everyone through the UIM. Read
+# build/fbposx-fit.txt to see which it chose.
+#
+# S itself is deliberately UNPINNED. Giving it a pin would make it a macrocell
+# output on the UIM, globally visible, and this design would test nothing.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+#
+# Purely combinational: no clk row, no clr row. Nothing here is host-clocked,
+# so the 4 MHz oscillator on TQFP 37 is irrelevant here.
+
+# --- inputs --------------------------------------------------------------
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+A          2   in               #  -   input-only pad (OE1), no macrocell
+B          8   in               #  A
+C         18   in               #  B
+D         32   in               #  D
+E         28   in               #  C
+F         31   in               #  D
+
+# --- readers of S: ONE PER BLOCK where possible ---------------------------
+Y0         5   out              #  A   S & E
+Y1        17   out              #  B   S & ~E
+Y2        30   out              #  C   S & F
+Y3        33   out              #  D   S & ~F
+Y4         6   out              #  A   S & (E^F)
+Y5        29   out              #  C   S & ~(E^F)

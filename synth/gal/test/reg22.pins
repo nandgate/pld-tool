@@ -1,0 +1,5 @@
+# reg22 — GAL22V10 registered probe (mirrors oracle/reg22.pld). clk=pin1.
+clk  1  clk
+a0   2  in
+q0  14  out
+q1  15  out

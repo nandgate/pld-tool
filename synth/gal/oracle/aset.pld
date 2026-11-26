@@ -1,0 +1,14 @@
+GAL22V10
+ASET
+
+CLK A0  RST NC  NC  NC  NC  NC  NC  NC  NC  GND
+NC  Q0  Q1  NC  NC  NC  NC  NC  NC  NC  NC  VCC
+
+AR = RST
+
+/Q0.R = /A0
+Q1.R  = Q0
+
+DESCRIPTION
+async SET-to-1: oracle/arst.pld with Q0 on the inverted OLMC polarity. The S0
+XOR is downstream of the flop, so AR clears the flop and the pad reads 1.

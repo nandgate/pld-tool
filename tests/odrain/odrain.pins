@@ -1,0 +1,24 @@
+# odrain.pins — the pin map for the open-drain attribute design.
+#
+# The point of this file: `y_pp` and `y_od` compute the SAME function and differ
+# only in the attribute column. Everything else — block, RTL, bitstream — is held
+# constant, so any behavioural difference on the part is the `opencol` fuse.
+#
+# Both outputs sit in block B (TQFP 14/15, M19/M17). `a` is on TQFP 38 (E1/OE1),
+# an input-only pad the host may always drive.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#
+# attr: opencol | lowpower | slew=slow      (pullup/schmitt have no fuse on this
+#                                            device — the parser says so by name)
+
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+a          2   in               #  -   input-only pad (OE1)
+y_pp      17   out              #  B   push-pull control
+y_od      18   out  opencol     #  B   THE CELL UNDER TEST

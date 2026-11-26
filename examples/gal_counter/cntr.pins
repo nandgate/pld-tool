@@ -1,0 +1,7 @@
+# cntr.pins - GAL22V10 pins (24-pin DIP).
+clk   1  clk
+rst   2  in
+q[0] 14  out
+q[1] 15  out
+q[2] 16  out
+q[3] 17  out

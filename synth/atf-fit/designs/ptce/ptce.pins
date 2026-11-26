@@ -1,0 +1,8 @@
+clk    40  clk
+rstn   39  clr
+en      2  in
+din     3  in
+q[0]   44  out
+q[1]   43  out
+q[2]   42  out
+q[3]    5  out

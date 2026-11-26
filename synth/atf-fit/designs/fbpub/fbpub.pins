@@ -1,0 +1,29 @@
+# fbpub.pins — the foldback-publisher fixture.
+#
+# Documentation only. `fbpub.py` carries these same pins in its design dict and
+# is what actually builds the bitstream (see the header of fbpub.v for why the
+# cover is hand-specified). Keep the two in step by hand.
+#
+# INPUTS sit on the dedicated global-network pads: 40 = CLK2/OE2, 39 = CLR,
+# 38 = OE1. Those are NOT general-purpose I/O, but they ARE usable as ordinary
+# array inputs, individually and all four together. 35 = M64 (the CLK3 pad) is
+# an ordinary macrocell and needs no special treatment.
+#
+# OUTPUTS MUST ALL SHARE ONE BLOCK. The `MC<n>_FLB` column a publisher drives is
+# block-LOCAL, so it can only feed readers in its own block. Usable I/O per
+# block on the TQFP44 (JTAG pins 1/7/26/32 excluded):
+#
+#     block A: 2, 3, 5, 6, 42, 43, 44
+#     block B: 8, 10, 11, 12, 13, 14, 15
+#     block C: 18, 19, 20, 21, 22, 23, 25
+#     block D: 27, 28, 30, 31, 33, 34, 35
+#
+# The outputs are contiguous at 13/14/15 in block B.
+
+a   40  in
+b   39  in
+c   38  in
+d   35  in
+y1  13  out
+y2  15  out
+y3  14  out

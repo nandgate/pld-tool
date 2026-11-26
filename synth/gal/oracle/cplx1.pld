@@ -1,0 +1,15 @@
+GAL16V8
+CPLX1
+
+NC  A0  A1  A2  A3  A4  A5  NC  NC  GND
+NC  O0  O1  NC  NC  NC  NC  NC  O7  VCC
+
+O0.T = A0 & A1
+O0.E = A2
+
+O7.T = A3 # A4
+O7.E = A5
+
+DESCRIPTION
+complex-mode probe: per-output tri-state. .T = data (OR plane), .E = OE (single
+PT). Learn OE product-term row placement (7 OR + 1 OE per OLMC) and SYN/AC0/AC1.

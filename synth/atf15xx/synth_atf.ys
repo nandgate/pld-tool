@@ -1,0 +1,35 @@
+# CPLD (ATF15xx) SOP front end for the `atf-fit` backend. It builds the fitter
+# gates' `designs/*/*.sop.json` fixtures; the flow itself uses synth_word.ys.
+#
+# Emits a MULTI-LEVEL sum-of-products `design.json` for the fitter's packer --
+# not a 2-input gate netlist, and not the GAL flow's collapse to a two-level SOP.
+# Both discard structure the macrocell wants (wide product terms, XOR, foldback).
+#
+# FILENAME- and TOP-AGNOSTIC: the caller supplies read/elaborate front matter and
+# the write back, and pulls this body in with `script`, e.g.
+#
+#   yosys -p "read_verilog -lib /opt/prjbureau/cells.v; \
+#             read_verilog -I build <top>.v; hierarchy -top <top>; \
+#             script synth_atf.ys; write_json build/<top>.json"
+
+# -- elaboration ------------------------------------------------------------------
+proc
+tribuf                 # collect tri-state drivers (OE handled by the packer)
+flatten                # one flat logic block
+opt
+techmap                # lower arithmetic / wide muxes to gates
+opt
+
+# Legal FF set, keeping async set/reset info the fitter needs to map globals.
+dfflegalize -cell $_DFF_P_ x -cell $_DFF_PP0_ 0 -cell $_DFF_PP1_ 1
+
+# -- CPLD divergence: multi-level SOP cover --------------------------------------
+# `abc -sop` (default script, ends in `cover`) yields SOP-form nodes while
+# PRESERVING intermediate multi-level nodes — exactly what the packer needs for
+# foldback/cascade on >5-PT cones and macrocell-XOR recognition. Deliberately
+# NOT `collapse; sop` (that is the GAL two-level flatten, which the CPLD must
+# not do) and NOT `abc -g <gates>; techmap` (a 2-input gate pre-map).
+abc -sop
+
+opt_clean              # drop now-unused wires/cells
+stat

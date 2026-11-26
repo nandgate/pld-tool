@@ -1,0 +1,20 @@
+# drivetest.pins - same six output pins as fbcross, so the comparison is direct.
+#
+# Pins are breakout DIP numbers (`board breakout` below); nothing here restates
+# the TQFP pin.
+#
+# The block column is NOT derivable from the board map -- it is which logic
+# block the pad sits in, and spreading the readers across four of them is the
+# point of this design.
+
+board breakout
+
+#                          blk
+A         2   in            #   -
+B         8   in            #   A
+Y0        5   out           #   A
+Y1       17   out           #   B
+Y2       30   out           #   C
+Y3       33   out           #   D
+Y4        6   out           #   A
+Y5       29   out           #   C

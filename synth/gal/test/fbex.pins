@@ -1,0 +1,6 @@
+# fbex — bidirectional-feedback probe pin map (mirrors oracle/fbex.pld).
+a0   2  in
+a1   3  in
+a2   4  in
+p13 13  io
+y   12  out

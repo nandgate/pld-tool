@@ -1,0 +1,14 @@
+# Yosys synthesis script for alu.v
+#
+# Invoke via:  make synth   (which ensures build/ exists first)
+# Or in the container: mkdir -p build && yosys -q alu.ys
+#
+# The ALU is pure combinational logic, so the netlist should contain
+# zero flip-flops -- a useful sanity check after synthesis.
+
+read_verilog alu.v
+hierarchy -check -top alu
+synth -top alu
+stat
+write_verilog -noattr build/alu_netlist.v
+write_json build/alu.json

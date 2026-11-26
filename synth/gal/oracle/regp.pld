@@ -1,0 +1,12 @@
+GAL16V8
+REGP
+
+Clock A0  A1  NC  NC  NC  NC  NC  NC  GND
+/OE   NC  NC  NC  NC  NC  NC  Q1  Q0  VCC
+
+Q0.R = A0
+Q1.R = A1
+
+DESCRIPTION
+minimal registered probe: 2 D-FF outputs, single-literal D. Learn SYN/AC0/AC1 +
+row layout for a registered macrocell.

@@ -1,0 +1,11 @@
+# goetwo.pins - two groups of tri-state pads, each on its own computed enable.
+board breakout
+A          5   in
+B          6   in
+C          7   in
+D          8   in
+E          9   in
+Y0        30   out
+Y1        33   out
+Y2        17   out
+Y3        18   out

@@ -1,0 +1,12 @@
+GAL20V8
+REG20
+
+Clock A0  NC  NC  NC  NC  NC  NC  NC  NC  NC  GND
+/OE   NC  NC  NC  NC  NC  NC  NC  Q1  Q0  NC  VCC
+
+Q0.R = A0
+Q1.R = Q0
+
+DESCRIPTION
+GAL20V8 registered + feedback bit-exact probe: Q0 D=A0, Q1 D=Q0 (register
+feedback). Confirms 20V8 clock=pin1, /OE=pin13, and reg feedback col for OLMC0.

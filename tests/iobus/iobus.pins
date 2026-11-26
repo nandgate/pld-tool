@@ -1,0 +1,32 @@
+# iobus.pins - pin specification.
+#
+# `make test` plays the testbench's trace: the io pads are driven on one row
+# and checked on the next.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+#
+# D0-D3 are `io`, not `out`: the device both drives them AND reads them back
+# through the array. That is the whole point of this design.
+
+# --- control, host-driven -------------------------------------------------
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+CLK        1   clk              #  -   GCLK3 (dedicated, input-only)
+#  NOT DIP 4 (GCLK2): driven from the TL866 at 5 V its high level (about
+#  3.4 V) is below GCLK2's threshold, and it miscounts. GCLK3 is clean.
+RSTn       3   clr              #  -   CLR (dedicated, input-only)
+RD         2   in               #  -   OE1 pad, used as ordinary logic
+
+# --- bidirectional bus ----------------------------------------------------
+D0         5   io               #  A
+D1        17   io               #  B
+D2        30   io               #  C
+D3        33   io               #  D

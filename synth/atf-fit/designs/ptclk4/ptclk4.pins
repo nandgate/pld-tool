@@ -1,0 +1,10 @@
+gate   2   in
+a      3   in
+b      5   in
+c      6   in
+d      8   in
+e     10   in
+f     11   in
+g     12   in
+h     14   in
+q     44   out

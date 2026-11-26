@@ -1,0 +1,25 @@
+# probe22n — active-LOW all-OLMC layout probe (mirrors oracle/probe22n.pld).
+# Inputs on pins 2-11 plus pin 13 (every dedicated-input column on the part);
+# one output per OLMC on pins 14-23. Pin 1 (CLK) is covered as an input by
+# decode2. Pin 12 = GND, pin 24 = VCC.
+a0    2  in
+a1    3  in
+a2    4  in
+a3    5  in
+a4    6  in
+a5    7  in
+a6    8  in
+a7    9  in
+a8   10  in
+a9   11  in
+a10  13  in
+o0   14  out
+o1   15  out
+o2   16  out
+o3   17  out
+o4   18  out
+o5   19  out
+o6   20  out
+o7   21  out
+o8   22  out
+o9   23  out

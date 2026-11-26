@@ -1,0 +1,15 @@
+GAL22V10
+DECODE1
+
+A0  A1  A2  A3  NC1 NC2 NC3 NC4 NC5 NC6 NC7 GND
+NC8 O0  O1  O2  NC9 NC10 NC11 NC12 NC13 NC14 NC15 VCC
+
+
+O0 = A0 & A1 & A2
+O1 = A0 # A1
+O2 = A2 & A3
+
+
+DESCRIPTION
+
+active-high combinational GAL22V10 for assembler validation

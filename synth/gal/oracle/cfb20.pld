@@ -1,0 +1,14 @@
+GAL20V8
+CFB20
+
+NC  A0  A1  A2  NC  NC  NC  NC  NC  NC  NC  GND
+NC  NC  Y  P16 NC  NC  NC  NC  NC  O  NC  VCC
+
+Y = P16 & A2
+P16.T = A0
+P16.E = A1
+O = A0
+
+DESCRIPTION
+GAL20V8 complex + feedback bit-exact probe: P16 (pin16) tri-state I/O, Y (pin15)
+reads P16 back, O (pin22) always-on. Single-AND data => active-high, bit-exact.

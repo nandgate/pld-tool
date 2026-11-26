@@ -1,0 +1,14 @@
+# tristate.ys - generic Yosys synthesis (make synth). Kept because it differs from
+# synth/project.mk's default by `tribuf`; `make atf-fit` has its own front end
+# there and does not use this script.
+
+read_verilog -I build tristate.v
+hierarchy -top tristate
+proc
+tribuf
+opt
+techmap
+opt
+write_verilog build/tristate_netlist.v
+write_json    build/tristate.json
+stat

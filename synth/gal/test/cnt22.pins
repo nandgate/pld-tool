@@ -1,0 +1,5 @@
+# cnt22 — 3-bit up-counter on GAL22V10 (mirrors oracle/cnt22.pld). q0=pin14..q2=pin16.
+clk   1  clk
+q[0] 14  out
+q[1] 15  out
+q[2] 16  out

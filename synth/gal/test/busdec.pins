@@ -1,0 +1,9 @@
+# bus bits, one row each (name[k]); D0 = LSB, no reversal
+a[0] 1 in
+a[1] 2 in
+a[2] 3 in
+a[3] 4 in
+y[0] 14 out
+y[1] 15 out
+y[2] 16 out
+y[3] 17 out

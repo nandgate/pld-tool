@@ -1,0 +1,16 @@
+GAL22V10
+DECODE2
+
+A0  A1  A2  A3  A4  NC  NC  NC  NC  NC  NC  GND
+NC  O0  O1  O2  O3  NC  NC  NC  NC  NC  NC  VCC
+
+
+O0 = A0 & A1 & A2
+O1 = A0 & /A1
+O2 = /A2 & A3 & /A4
+O3 = A0 & A1 & A2 & A3 & A4
+
+
+DESCRIPTION
+
+single-product GAL22V10 (no polarity freedom) for encoding validation

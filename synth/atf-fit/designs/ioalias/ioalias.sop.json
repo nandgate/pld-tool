@@ -1,0 +1,80 @@
+{
+  "creator": "Yosys 0.33 (git sha1 2584903a060)",
+  "modules": {
+    "ioalias": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "ioalias.v:6.1-9.10"
+      },
+      "ports": {
+        "a": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "oe": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "p": {
+          "direction": "inout",
+          "bits": [ 4 ]
+        },
+        "y": {
+          "direction": "output",
+          "bits": [ 4 ]
+        }
+      },
+      "cells": {
+        "$auto$simplemap.cc:300:simplemap_tribuf$79": {
+          "hide_name": 1,
+          "type": "$_TBUF_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "ioalias.v:7.14-7.27"
+          },
+          "port_directions": {
+            "A": "input",
+            "E": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2 ],
+            "E": [ 3 ],
+            "Y": [ 4 ]
+          }
+        }
+      },
+      "netnames": {
+        "a": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "ioalias.v:6.22-6.23"
+          }
+        },
+        "oe": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "ioalias.v:6.31-6.33"
+          }
+        },
+        "p": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "ioalias.v:6.41-6.42"
+          }
+        },
+        "y": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "ioalias.v:6.51-6.52"
+          }
+        }
+      }
+    }
+  }
+}

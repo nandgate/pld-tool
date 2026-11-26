@@ -1,0 +1,20 @@
+# negauto.pins - `negclk`'s RTL with Q and S left for the FITTER to place.
+#
+# Q and S are `auto` ON PURPOSE: where the fitter puts two consecutive
+# falling-edge stages is what this design measures, so pinning either one would
+# decide it.
+#
+# The clock, clear and data pins stay fixed: `clk` is legal only on 35/37/40 and
+# `clr` only on 39, and D keeps negclk's input-only pad so the two designs
+# differ in exactly one respect.
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+CLK        4   clk              #      GCLK2 — the net whose invert fuse this design sets
+RSTn       3   clr              #      GCLR (async, active low)
+D          2   in               #      input-only pad (OE1)
+Q       auto   out              #      FITTER'S CHOICE — first stage
+S       auto   out              #      FITTER'S CHOICE — second stage

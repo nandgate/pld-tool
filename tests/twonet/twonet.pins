@@ -1,0 +1,42 @@
+# twonet.pins - pin specification.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+#
+# --- the two global clock nets --------------------------------------------
+# atf-fit selects the net from the PIN, not from anything declared here:
+#   assemble.CLOCK_PIN_TO_GCLK = {37: GCLK1, 40: GCLK2, 35: GCLK3}
+# so these two pins are what force GCLK2 and GCLK3 to coexist.
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+CLKA       4   clk              #  -   -> GCLK2 (host-stepped)
+CLKB       1   clk              #  D   -> GCLK3 (host-stepped)
+#
+# TQFP 37 -> GCLK1 is NOT used: the board's free-running 4 MHz oscillator is
+# soldered to it, so a register there could not be host-stepped.
+#
+# TQFP 35 is NOT an input-only pad. Unlike 38/39/40 it is M64, a normal I/O
+# pad that merely doubles as the CLK3 source, so the host
+# driving it is only safe because this file declares it `clk` and nothing can
+# be placed there. Do not treat TQFP 35 like the input-only 38/39/40.
+RSTn       3   clr              #  -   CLR (dedicated, input-only)
+# --- data -----------------------------------------------------------------
+DB         5   in               #  A   serial input for the GCLK3 shift register
+# --- observable state -----------------------------------------------------
+# The two groups are INTERLEAVED across blocks so the test proves more than
+# "two nets exist": blocks A and B each hold one register from EACH net, so a
+# fitter that could only serve one global net per LAB fails here; and between
+# them the six registers cover all four blocks.
+A0         6   out              #  A   cnt[0] <- group A, COUNTER on GCLK2
+A1        18   out              #  B   cnt[1]
+A2        30   out              #  C   cnt[2]
+B0         7   out              #  A   sr[0] <- group B, SHIFT REG on GCLK3
+B1        17   out              #  B   sr[1]
+B2        33   out              #  D   sr[2]

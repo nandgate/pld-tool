@@ -1,0 +1,22 @@
+# counter.pins - pin map for the 4-bit counter example, in breakout DIP numbers.
+#
+# The clock is GCLK1 (DIP 38), which the breakout's jumper joins to the 4 MHz
+# oscillator (DIP 39), so the counter runs on its own clock, in the TL866 socket
+# or off it. q[0..3] are on DIP 25..28; q[0] is the PD2 pad, normal I/O while
+# `set pd2` is off (the default). `rst` is synchronous in the RTL, so it is an
+# ordinary input, not the global clear.
+board breakout
+
+clk       38   clk
+rst        5   in
+load       6   in
+en         7   in
+d[0]       8   in
+d[1]       9   in
+d[2]      11   in
+d[3]      12   in
+q[0]      25   out
+q[1]      26   out
+q[2]      27   out
+q[3]      28   out
+prime_n   30   out

@@ -1,0 +1,47 @@
+# CPLD (ATF15xx) WORD-LEVEL front end for the `atf-fit` packer.
+#
+# Companion to `synth_atf.ys`. That script runs `techmap; abc -sop`, which
+# lowers a counter to a ripple of gates and then flattens it — destroying the
+# very structure a macrocell wants. The evidence: SPIchip's five `div_cnt` bits
+# cost 31/22/21/21/18 product terms through that path, against 4/4/5/4/3 in a
+# hand-factored form. The information that makes them cheap (this is a
+# subtract-by-one, this is a mux, this is an equality decode) is present in
+# Yosys's own word-level cells and is thrown away by `techmap`.
+#
+# So this script stops *before* the lowering and hands the packer word-level
+# cells: `$dff`/`$adff`, `$mux`/`$pmux`, `$eq`/`$ne`, `$add`/`$sub`, `$and`,
+# `$or`, `$xor`, `$not`, `$reduce_*`. `synth/atf-fit/words.py` elaborates those
+# into macrocell-shaped covers.
+#
+# FILENAME- and TOP-AGNOSTIC, same contract as synth_atf.ys: the caller supplies
+# the read/elaborate front matter and the `write_json` back, and pulls this body
+# in with `script`.
+
+# -- shared elaboration, identical to synth_atf.ys up to the lowering ----------
+proc
+tribuf                 # collect tri-state drivers (OE handled by the packer)
+flatten                # one flat logic block
+opt
+
+# Narrow constant/unused bits out of the word-level cells before we read them:
+# `wreduce` shrinks e.g. a 5-bit $sub whose top bits are constant, and `opt -full`
+# folds the mux trees `proc` builds. Both keep cells word-level.
+wreduce
+opt -full
+
+# A `case` over a small constant table is inferred as a MEMORY by `proc`, and
+# arrives here as `$memrd_v2` -- which the word front end has no elaborator for
+# and refuses by name. There is no RAM on this fabric, so lower every memory to
+# logic before the front end sees it. An ordinary 7-segment decode table is
+# enough to need this.
+memory_collect
+memory_map
+opt -full
+
+# Legal FF set, keeping async set/reset info the fitter needs to map globals.
+# Word-level `$dff`/`$adff` are kept as-is (NOT split to `$_DFF_*`): a register
+# bit's identity as "bit k of div_cnt" is what makes its cone cheap.
+dffunmap -srst-only    # sync reset -> explicit mux (the macrocell has no SR)
+opt_clean
+
+stat

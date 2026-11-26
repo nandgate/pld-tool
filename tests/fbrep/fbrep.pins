@@ -1,0 +1,55 @@
+# fbrep.pins — the pin map for the replication design.
+#
+# TWO BITSTREAMS USE THESE PINS. The replicated one (`make replicated`) is
+# built by `synth/atf-fit/designs/fbrep/fbrep.py`, which carries these same pins
+# in its design dict (see fbrep.v's header for why the cover is specified rather
+# than synthesised). `make atf-fit` fits fbrep.v through THIS file instead, and
+# that fit has no column replica. The socket test reads THIS file. Keep the two
+# in step by hand.
+#
+# THE POINT OF THIS FILE: the three readers of the published column F are pinned
+# into THREE DIFFERENT LOGIC BLOCKS. A pinned output's macrocell lives in its
+# pin's block, so this file — not the RTL — is what forces the column to be
+# replicated. With the readers in one block a single publisher serves them all
+# and nothing here is tested.
+#
+#     y1 B     y2 C     y3 D
+#
+# F itself is deliberately UNPINNED: giving it a pin would make it a macrocell
+# output on the UIM, globally visible, and no column would be published at all.
+#
+# Usable I/O per block on the TQFP44 (JTAG pins 1/7/26/32 excluded):
+#
+#     block A: 2, 3, 5, 6, 42, 43, 44
+#     block B: 8, 10, 11, 12, 13, 14, 15
+#     block C: 18, 19, 20, 21, 22, 23, 25
+#     block D: 27, 28, 30, 31, 33, 34, 35
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+#
+# Purely combinational: no clk row, no clr row. The 4 MHz oscillator on TQFP 37
+# is irrelevant here.
+
+# --- inputs --------------------------------------------------------------
+# 40/39/38 are the dedicated global-network pads (CLK2/OE2, CLR, OE1). They are
+# not general-purpose I/O but ARE usable as ordinary array inputs. 35 (M64, the
+# CLK3 pad) is an ordinary macrocell pad.
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+a          4   in               #  -   input-only pad (CLK2/OE2)
+b          3   in               #  -   input-only pad (CLR)
+c          2   in               #  -   input-only pad (OE1)
+d          1   in               #  D
+
+# --- readers of the column: ONE PER BLOCK ---------------------------------
+y1        17   out              #  B   F & c
+y2        30   out              #  C   F & d
+y3        33   out              #  D   F & ~c

@@ -1,0 +1,5 @@
+# cnt3 — 3-bit up-counter (mirrors oracle/cnt3.pld). q0=pin19..q2=pin17.
+clk   1  clk
+q[0] 19  out
+q[1] 18  out
+q[2] 17  out

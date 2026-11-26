@@ -1,0 +1,24 @@
+# burdrive.pins - pin specification.
+#
+# Inputs are fbpos's A-D pins; outputs are drivetest's six pins. Both on
+# purpose: this design sits between those two, so it must not move a pin
+# relative to either.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+A          2   in               #  -   input-only pad (OE1), no macrocell
+B          8   in               #  A
+C         18   in               #  B
+D         32   in               #  D
+Y0         5   out              #  A   S
+Y1        17   out              #  B   ~S
+Y2        30   out              #  C   S
+Y3        33   out              #  D   ~S
+Y4         6   out              #  A   S
+Y5        29   out              #  C   ~S

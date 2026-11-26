@@ -1,0 +1,14 @@
+# goefb.ys - generic Yosys synthesis (make synth). Kept because it differs from
+# synth/project.mk's default by `tribuf`; `make atf-fit` has its own front end
+# there and does not use this script.
+
+read_verilog -I build goefb.v
+hierarchy -top goefb
+proc
+tribuf
+opt
+techmap
+opt
+write_verilog build/goefb_netlist.v
+write_json    build/goefb.json
+stat

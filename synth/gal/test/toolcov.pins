@@ -1,0 +1,9 @@
+# toolcov pin map — 5 outputs across OLMC 0..4 (pins 14..18).
+# grammar: <signal> <pin> in|out
+a      2 in
+b      3 in
+zero  14 out
+one   15 out
+buf_a 16 out
+inv_a 17 out
+sop   18 out

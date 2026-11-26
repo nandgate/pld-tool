@@ -1,0 +1,8 @@
+# fbex22 — bidirectional-feedback probe on the GAL22V10 (24-pin DIP).
+# `bus` is a true inout: driven by the device when oen=1, driven by the TESTER
+# when oen=0, and read back into the array either way (y = bus & gate).
+din   2  in
+oen   3  in
+gate  4  in
+bus  14  io
+y    15  out

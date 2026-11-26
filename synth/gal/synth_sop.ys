@@ -1,0 +1,60 @@
+# Combinational two-level SOP front end for the PLD/GAL flow.
+#
+# FILENAME- and TOP-AGNOSTIC: the caller supplies the read/elaborate front
+# matter and the write back, and pulls this body in with `script` so ordering is
+# explicit (front.py does exactly this):
+#
+#   yosys -p "read_verilog <srcs>; hierarchy -top <top>; \
+#             script synth_sop.ys; write_json <out>.json"
+#
+# Output: a netlist where each primary output is ONE two-level sum-of-products
+# ($sop, optional output inverter) over the PRIMARY INPUTS -- the native shape
+# of a GAL/PAL macrocell. Bit order is natural RTL order (write_json; D0 = LSB).
+
+# -- shared elaboration (the CPLD flow can reuse this prefix) ------------------
+proc                  # processes -> netlist
+flatten               # a PLD is one flat logic block
+tribuf                # collect tri-state drivers (OE handled downstream)
+opt                   # early cleanup
+techmap               # lower arithmetic / wide muxes to gates
+opt
+
+# Normalize flip-flops to what a GAL registered macrocell provides. simplemap
+# lowers the coarse FFs to gate level; dffunmap emulates a clock-enable and a
+# *synchronous reset* with a mux on D (they become product terms, with the Q hold
+# arriving via register feedback). This MUST come after the opt passes above -- an
+# opt_dff would otherwise pull the mux back into a $_DFFE_. Both are no-ops for
+# combinational designs.
+#
+# What survives, and where it maps:
+#   $_DFF_P_      plain rising-edge D-FF (the base register)
+#   $_DFF_PP0_    async reset-to-0     -> the GAL22V10 global AR term (row 0)
+#   $_DFF_PP1_    async set-to-1       -> the same AR term, on an active-low OLMC
+#   $_SDFF_PP1_   sync preset-to-1     -> the GAL22V10 global SP term (row 131)
+# A *synchronous preset-to-1* ($_SDFF_PP1_) is the one sync reset we do NOT fold:
+# it maps to the dedicated global SP product term, so it is exempted from the
+# unmap. Everything else (clock enables, sync reset-to-0, other polarities) folds
+# into the D cone exactly as before -- proven a byte-for-byte no-op on every
+# non-preset design by the oracle gate. An async set-to-1 is left intact too: it
+# reaches the SAME global AR term, because AR clears the flop and the OLMC's S0
+# XOR (downstream of the register) presents that as a 1 at the pad.
+simplemap
+dffunmap -ce-only                 # emulate clock enables (leaves sync set/reset)
+select t:$_SDFF_PP1_ %n           # everything EXCEPT the shared sync-preset cells
+dffunmap                          # ...fold their sync resets into D, as before
+select -clear                     # $_SDFF_PP1_ survives -> the global SP term
+
+# -- PLD-specific two-level collapse (NOT for the CPLD) ------------------------
+# `collapse; sop` flattens each output cone into a single 2-level SOP over the
+# primary inputs -- exactly what a PAL plane is, and what the default `abc -sop`
+# script (which ends in `cover {I} {P}`) does NOT do: it leaves multi-level
+# intermediate nodes a PAL has nowhere to put. BDD-based collapse is fine at PLD
+# scale (<=26 inputs). The CPLD packer wants the opposite (multi-level for
+# foldback/cascade), so it must NOT use this step.
+#
+# NB: the inline abc script must contain NO spaces -- yosys tokenizes on
+# whitespace, so a space-free `+a;b;c` is one argument token passed intact to
+# abc, whereas `+a; b; c` would be split into separate yosys commands.
+abc -sop -script +strash;collapse;sop
+
+opt_clean             # drop now-unused wires/cells

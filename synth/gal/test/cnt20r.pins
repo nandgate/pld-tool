@@ -1,0 +1,8 @@
+# cnt20r — 3-bit counter + sync reset on the GAL20V8 (24-pin DIP).
+# clk on the dedicated register clock (pin 1); q[0]=LSB on pin 22 (OLMC 0).
+# Pin 12 = GND, pin 24 = VCC. Pin 13 is the global /OE in registered mode.
+clk   1  clk
+rst   2  in
+q[0] 22  out
+q[1] 21  out
+q[2] 20  out

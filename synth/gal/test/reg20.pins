@@ -1,0 +1,5 @@
+# reg20 — GAL20V8 registered probe (mirrors oracle/reg20.pld). clk=pin1.
+clk  1  clk
+a0   2  in
+q0  22  out
+q1  21  out

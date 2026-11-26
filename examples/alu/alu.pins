@@ -1,0 +1,30 @@
+# alu.pins - pin map for the 4-bit ALU example, in breakout DIP numbers.
+#
+# Pure combinational: no clock, no clear. General-purpose I/O pads only; the
+# dedicated input-only pads (DIP 1-4), the power-down pads (DIP 10, 25) and
+# DIP 38 (joined to the oscillator by a jumper) are left alone.
+#
+# The outputs are spaced, not contiguous. The wide ones need cascade expanders,
+# and an expander sits on the macrocell just BELOW its output's, in the same
+# block. On DIP 26-31 in a row the fitter refused: y[1] on DIP 27 (MC37) needed
+# MC35-36, and y[0] was pinned on DIP 26 (MC36). Here DIP 26 and 33 carry
+# expanders (MC36 for y[1], MC52 for cout) and are not driven; DIP 29 is unused.
+board breakout
+
+a[0]       5   in
+a[1]       6   in
+a[2]       7   in
+a[3]       8   in
+b[0]       9   in
+b[1]      11   in
+b[2]      12   in
+b[3]      13   in
+op[0]     14   in
+op[1]     15   in
+op[2]     16   in
+y[0]      32   out
+y[1]      27   out
+y[2]      28   out
+y[3]      30   out
+cout      34   out
+zero      31   out

@@ -1,0 +1,18 @@
+GAL20V8
+PROBE20
+
+NC  A0  A1  A2  A3  A4  A5  A6  A7  NC  NC  GND
+NC  NC  O0  O1  O2  O3  O4  O5  O6  O7  NC  VCC
+
+O0 = A0
+O1 = A1
+O2 = A2
+O3 = A3
+O4 = A4
+O5 = A5
+O6 = A6
+O7 = A7
+
+DESCRIPTION
+GAL20V8 probe: single literal per OLMC. Maps row-block->OLMC->pin and each input
+pin (2-9) to its true array column.

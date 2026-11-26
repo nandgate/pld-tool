@@ -1,0 +1,6 @@
+# passthru.pins - bare input-to-output pass-through regression design
+a    2   in
+b    3   in
+y0  44   out
+y1  43   out
+y2  42   out

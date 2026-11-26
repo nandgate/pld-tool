@@ -1,0 +1,9 @@
+# cplx1 — GAL16V8 complex-mode probe pin map (mirrors build/rev/cplx1.pld).
+a0  2  in
+a1  3  in
+a2  4  in
+a3  5  in
+a4  6  in
+a5  7  in
+o0 12  out
+o7 19  out

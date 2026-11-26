@@ -1,0 +1,17 @@
+GAL22V10
+CNT22
+
+CLK NC  NC  NC  NC  NC  NC  NC  NC  NC  NC  GND
+NC  Q0  Q1  Q2  NC  NC  NC  NC  NC  NC  NC  VCC
+
+Q0.R = /Q0
+Q1.R = /Q1 *  Q0
+     +  Q1 * /Q0
+Q2.R = /Q2 *  Q1 * Q0
+     +  Q2 * /Q1
+     +  Q2 * /Q0
+
+DESCRIPTION
+3-bit up-counter on GAL22V10: register feedback + multi-term next-state.
+Functional oracle (abc may pick a different but equivalent polarity), verified
+by verify.py over the fed-back Q pins.

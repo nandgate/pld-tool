@@ -1,0 +1,10 @@
+CLK   37  clk
+RSTn  39  clr
+load   2  in
+s0     3  in
+s1     5  in
+q[0]  44  out
+q[1]  43  out
+q[2]  42  out
+q[3]  35  out
+q[4]  34  out

@@ -1,0 +1,93 @@
+{
+ "creator": "atf-fit words.py",
+ "modules": {
+  "latch1": {
+   "attributes": {
+    "top": "00000000000000000000000000000001",
+    "src": "latch1.v:8.1-16.10"
+   },
+   "ports": {
+    "d": {
+     "direction": "input",
+     "bits": [
+      2
+     ]
+    },
+    "en": {
+     "direction": "input",
+     "bits": [
+      3
+     ]
+    },
+    "qout": {
+     "direction": "output",
+     "bits": [
+      4
+     ]
+    }
+   },
+   "cells": {
+    "$w$lat$$auto$proc_dlatch.cc:427:proc_dlatch$15$0": {
+     "hide_name": 1,
+     "type": "$_DLATCH_P_",
+     "parameters": {},
+     "attributes": {},
+     "port_directions": {
+      "E": "input",
+      "D": "input",
+      "Q": "output"
+     },
+     "connections": {
+      "E": [
+       3
+      ],
+      "D": [
+       2
+      ],
+      "Q": [
+       4
+      ]
+     }
+    }
+   },
+   "netnames": {
+    "d": {
+     "hide_name": 0,
+     "bits": [
+      2
+     ],
+     "attributes": {
+      "src": "latch1.v:9.17-9.18"
+     }
+    },
+    "en": {
+     "hide_name": 0,
+     "bits": [
+      3
+     ],
+     "attributes": {
+      "src": "latch1.v:10.17-10.19"
+     }
+    },
+    "latched": {
+     "hide_name": 0,
+     "bits": [
+      4
+     ],
+     "attributes": {
+      "src": "latch1.v:13.9-13.16"
+     }
+    },
+    "qout": {
+     "hide_name": 0,
+     "bits": [
+      4
+     ],
+     "attributes": {
+      "src": "latch1.v:11.17-11.21"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+# parity5 — 5-input parity on the GAL22V10, placed to FILL the deepest OR plane.
+# y sits on pin 18 = OLMC 4, whose budget is 16 product terms; a 5-input parity
+# covers to exactly 16, so this is the widest cover the part can hold (16/16).
+# toolcov_check.py builds its own pins for the same design (and a negative case on
+# pin 14, an 8-PT OLMC, to trip the overflow reject); this file is the stable one
+# used for the silicon vector test.
+a[0]  2  in
+a[1]  3  in
+a[2]  4  in
+a[3]  5  in
+a[4]  6  in
+y    18  out

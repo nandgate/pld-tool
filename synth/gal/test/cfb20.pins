@@ -1,0 +1,7 @@
+# cfb20 — GAL20V8 complex + feedback probe (mirrors oracle/cfb20.pld).
+a0   2  in
+a1   3  in
+a2   4  in
+p16 16  io
+y   15  out
+o   22  out

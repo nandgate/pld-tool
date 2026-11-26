@@ -1,0 +1,17 @@
+# probe16 — GAL16V8: inputs pins 2-9, outputs pins 12-19.
+a0  2 in
+a1  3 in
+a2  4 in
+a3  5 in
+a4  6 in
+a5  7 in
+a6  8 in
+a7  9 in
+o0 12 out
+o1 13 out
+o2 14 out
+o3 15 out
+o4 16 out
+o5 17 out
+o6 18 out
+o7 19 out

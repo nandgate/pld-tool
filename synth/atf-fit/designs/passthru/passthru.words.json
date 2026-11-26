@@ -1,0 +1,188 @@
+{
+ "creator": "atf-fit words.py",
+ "modules": {
+  "passthru": {
+   "attributes": {
+    "top": "00000000000000000000000000000001",
+    "src": "passthru.v:20.1-32.10"
+   },
+   "ports": {
+    "a": {
+     "direction": "input",
+     "bits": [
+      2
+     ]
+    },
+    "b": {
+     "direction": "input",
+     "bits": [
+      3
+     ]
+    },
+    "y0": {
+     "direction": "output",
+     "bits": [
+      5
+     ]
+    },
+    "y1": {
+     "direction": "output",
+     "bits": [
+      6
+     ]
+    },
+    "y2": {
+     "direction": "output",
+     "bits": [
+      4
+     ]
+    }
+   },
+   "cells": {
+    "$w$thru$y0$0": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000001",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "10"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       2
+      ],
+      "Y": [
+       5
+      ]
+     }
+    },
+    "$w$thru$y1$0": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000001",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "10"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       3
+      ],
+      "Y": [
+       6
+      ]
+     }
+    },
+    "$w$and$1": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000010",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "1010"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       2,
+       3
+      ],
+      "Y": [
+       7
+      ]
+     }
+    },
+    "$w$out$y2$0": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000001",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "10"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       7
+      ],
+      "Y": [
+       4
+      ]
+     }
+    }
+   },
+   "netnames": {
+    "$w$and$1$y": {
+     "hide_name": 1,
+     "bits": [
+      7
+     ],
+     "attributes": {}
+    },
+    "a": {
+     "hide_name": 0,
+     "bits": [
+      2
+     ],
+     "attributes": {
+      "src": "passthru.v:21.17-21.18"
+     }
+    },
+    "b": {
+     "hide_name": 0,
+     "bits": [
+      3
+     ],
+     "attributes": {
+      "src": "passthru.v:22.17-22.18"
+     }
+    },
+    "y0": {
+     "hide_name": 0,
+     "bits": [
+      5
+     ],
+     "attributes": {
+      "src": "passthru.v:23.17-23.19"
+     }
+    },
+    "y1": {
+     "hide_name": 0,
+     "bits": [
+      6
+     ],
+     "attributes": {
+      "src": "passthru.v:24.17-24.19"
+     }
+    },
+    "y2": {
+     "hide_name": 0,
+     "bits": [
+      4
+     ],
+     "attributes": {
+      "src": "passthru.v:25.17-25.19"
+     }
+    }
+   }
+  }
+ }
+}

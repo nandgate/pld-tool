@@ -1,0 +1,6 @@
+# sp — GAL22V10 registered + global sync preset (mirrors oracle/sp.pld).
+clk  1  clk
+pre  2  in
+a0   3  in
+q0  14  out
+q1  15  out

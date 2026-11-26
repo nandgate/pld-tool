@@ -1,0 +1,13 @@
+GAL16V8
+FBEX
+
+NC  A0  A1  A2  NC  NC  NC  NC  NC  GND
+NC  Y  P13 NC  NC  NC  NC  NC  NC  VCC
+
+P13.T = A0
+P13.E = A1
+Y = P13 & A2
+
+DESCRIPTION
+bidirectional feedback probe: P13 (pin13) tri-state I/O, Y (pin12) reads P13's
+pad back. Single-AND data => active-high, so abc matches GALasm bit-for-bit.

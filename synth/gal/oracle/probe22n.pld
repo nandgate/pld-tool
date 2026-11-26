@@ -1,0 +1,23 @@
+GAL22V10
+PROBE22N
+
+NC  A0  A1  A2  A3  A4  A5  A6  A7  A8  A9  GND
+A10 O0  O1  O2  O3  O4  O5  O6  O7  O8  O9  VCC
+
+/O0 = A0 & A1 & A2
+/O1 = A1 & A2 & A3
+/O2 = A2 & A3 & A4
+/O3 = A3 & A4 & A5
+/O4 = A4 & A5 & A6
+/O5 = A5 & A6 & A7
+/O6 = A6 & A7 & A8
+/O7 = A7 & A8 & A9
+/O8 = A8 & A9 & A0
+/O9 = A9 & A10 & A0
+
+DESCRIPTION
+
+GAL22V10 active-LOW layout proof: the xor(S0) bit driven to 0 on every one
+of the ten OLMCs, i.e. at every config index including the reversed lower
+half. 3-input NANDs so active-low is the cheaper cover for both tools.
+Twin of probe22, which covers the active-high case.

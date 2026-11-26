@@ -1,0 +1,7 @@
+# regmix — mixed comb+registered (mirrors oracle/regmix.pld). clk = pin 1.
+clk  1  clk
+a0   2  in
+a1   3  in
+a2   4  in
+c0  19  out
+q1  18  out

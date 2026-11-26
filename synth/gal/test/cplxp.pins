@@ -1,0 +1,7 @@
+# cplxp — bit-exact complex-mode probe pin map (mirrors build/rev/cplxp.pld).
+a0  2  in
+a1  3  in
+a2  4  in
+a3  5  in
+o0 12  out
+o7 19  out

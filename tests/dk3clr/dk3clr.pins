@@ -1,0 +1,27 @@
+# dk3clr.pins - pin specification.
+#
+# ATF15XX-DK3 pins in TQFP44, from the board's user guide.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+#
+# --- clock ------------------------------------------------------------------
+# Needs jumper JP-GCLK in the GCLK1 position (toward the SIDE of the board).
+CLK    37   clk           #  DK3 2 MHz oscillator via JP-GCLK
+#
+# --- global clear -----------------------------------------------------------
+# TQFP 39 is the dedicated CLR input pad, the only pin the `clr` role accepts.
+# On this board it is SW-GCLR: button to GND, pull-up to VccIO, so ACTIVE LOW.
+#
+# Needs jumper JPGCLR fitted. Unfitted, pin 39 floats, and a floating async
+# clear holds every register in reset - the counter sits dark and looks dead.
+RSTn   39   clr           #  DK3 SW-GCLR, active low
+#
+# --- outputs: individual LEDs, ACTIVE HIGH (1 = lit) -----------------------
+# Needs jumpers JPL1..JPL4 fitted. Read as a 4-bit binary count, LED4 = MSB.
+LED1   28   out           #  cnt[19]  1.907 Hz
+LED2   25   out           #  cnt[20]
+LED3   22   out           #  cnt[21]
+LED4   19   out           #  cnt[22]

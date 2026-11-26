@@ -1,0 +1,5 @@
+# regfb — registered feedback probe (mirrors oracle/regfb.pld). clk = pin 1.
+clk  1  clk
+a0   2  in
+q0  19  out
+q1  18  out

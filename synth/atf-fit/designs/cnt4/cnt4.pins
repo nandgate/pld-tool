@@ -1,0 +1,9 @@
+# cnt4.pins — validation design for test_pack_equiv (see cnt4.v).
+CLK   37  clk
+RSTn  39  clr
+load   2  in
+sel    3  in
+q[0]  44  out
+q[1]  43  out
+q[2]  42  out
+q[3]  35  out

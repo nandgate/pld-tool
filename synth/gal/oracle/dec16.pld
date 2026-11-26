@@ -1,0 +1,14 @@
+GAL16V8
+DEC16
+
+NC  A0  A1  A2  A3  NC  NC  NC  NC  GND
+NC  O0  O1  O2  NC  NC  NC  NC  NC  VCC
+
+O0 = A0 & A1
+O1 = A2 # A3
+O2 = /A0 & A3
+
+DESCRIPTION
+
+GAL16V8 combinational decode (matches test/dec16.{v,pins}): AND (bit-exact),
+OR (polarity divergence -> functional), complement literal.

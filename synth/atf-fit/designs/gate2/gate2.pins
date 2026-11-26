@@ -1,0 +1,5 @@
+# gate2.pins - router test design (y = a & b)
+
+a   2   in
+b   3   in
+y  44   out

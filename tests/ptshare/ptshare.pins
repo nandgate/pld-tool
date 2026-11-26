@@ -1,0 +1,38 @@
+# ptshare.pins - pin specification.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+
+# --- clocks, reset, enable ------------------------------------------------
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+CLK        4   clk              #  -   GCLK2 (dedicated, input-only)
+RSTn       3   clr              #  -   CLR pad: global clear AND the PT5
+#                                       async-set literal for ASET
+GATE       5   in               #  A   ordinary I/O pin => the fitter has no
+#                                       global net available and must use PT4
+EN         2   in               #  -   tri-state output enable (PT5 on TICK/ACT)
+
+# --- FSM inputs -----------------------------------------------------------
+START     17   in               #  B
+SEL       30   in               #  C   selects the reload period (2 or 5)
+
+# --- observable state -----------------------------------------------------
+S0        33   out              #  D   state[0]
+C0         6   out              #  A   cnt[0]
+C1        18   out              #  B   cnt[1]
+C2        29   out              #  C   cnt[2]
+TICK      32   out              #  D   TRI-STATE (OE on PT5), reads BUR
+ACT        7   out              #  A   TRI-STATE (OE on PT5)
+AUX       28   out              #  C   PT-clocked register, PINNED (clock PT4)
+ASET      31   out              #  D   async-SET register AND reader of BUR
+
+# TQFP 35 deliberately unused: it is CLK3, and declaring it would
+# offer the fitter a global clock net to put GATE on instead of PT4.

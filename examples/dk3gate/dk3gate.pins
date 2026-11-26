@@ -1,0 +1,21 @@
+# dk3gate.pins - authoritative pin specification (single source of truth).
+#
+# Pins are the ATF15XX-DK3's, in TQFP44, from the kit's user guide.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+#
+# --- inputs: push buttons, ACTIVE HIGH (pressed = 1) -----------------------
+# Needs jumpers JPS1 and JPS2 fitted, or these pins are unconnected.
+SW1    15   in            #  DK3 SW1
+SW2    14   in            #  DK3 SW2
+#
+# --- outputs: individual LEDs, ACTIVE HIGH (1 = lit) -----------------------
+# Needs jumpers JPL1..JPL4 fitted. Only LED1-LED4 are connected in TQFP44;
+# LED5-LED8 exist on the board but reach no pin on a 44-pin part.
+LED1   28   out
+LED2   25   out
+LED3   22   out
+LED4   19   out

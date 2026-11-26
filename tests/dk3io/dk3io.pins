@@ -1,0 +1,26 @@
+# dk3io.pins - pin specification.
+#
+# ATF15XX-DK3 pins in TQFP44, from the board's user guide.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+#
+# --- clock and clear (as in dk3cnt and dk3clr) -----------------------------
+CLK    37   clk           #  DK3 2 MHz oscillator via JP-GCLK (GCLK1 position)
+RSTn   39   clr           #  DK3 SW-GCLR, active low; needs JPGCLR
+#
+# --- the bidirectional pin under test --------------------------------------
+# `io`, not `out`: the device both drives this pad and reads it back. TQFP 44
+# is SW8, whose 1 kOhm pull-down and 1 kOhm push-to-VccIO are the external agent
+# that makes hi-Z observable on a board with no other way to see it.
+IOP    44   io            #  DK3 SW8; needs JPS8
+#
+# --- inputs -----------------------------------------------------------------
+OEN    15   in            #  DK3 SW1, press to enable the driver; needs JPS1
+#
+# --- outputs: individual LEDs, ACTIVE HIGH ---------------------------------
+LED1   28   out           #  what the pad reads back
+LED2   25   out           #  the output enable
+LED3   22   out           #  the value being driven - the reference

@@ -1,0 +1,24 @@
+GAL22V10
+PROBE22
+
+NC  A0  A1  A2  A3  A4  A5  A6  A7  A8  A9  GND
+A10 O0  O1  O2  O3  O4  O5  O6  O7  O8  O9  VCC
+
+O0 = A0
+O1 = A1
+O2 = A2
+O3 = A3
+O4 = A4
+O5 = A5
+O6 = A6
+O7 = A7
+O8 = A8
+O9 = A9 & A10
+
+DESCRIPTION
+
+GAL22V10 all-OLMC layout proof: one single-literal output on every one of the
+ten OLMCs (pins 14-23), inputs spanning every dedicated-input column (pins 2-11
+and 13). Bit-exact reference for the upper half of the gal22v10 descriptor --
+OLMC_START_ROW[5..9], PIN_TO_COL[19..23] and the reversed config indices 0..4 --
+none of which any other 22V10 oracle reaches. Matches test/probe22.{v,pins}.

@@ -1,0 +1,14 @@
+# hwtest — ATF22V10C (24-pin DIP) bring-up pin map.
+# grammar: <signal> <pin> in|out    (bus bits one row each, name[k]; a[0]=LSB)
+#
+# Inputs on pins 2..5 (pin 1 / CLK left free for a future registered test).
+# Outputs on the four lowest OLMC pins 14..17.
+# Power (not listed here): pin 24 = VCC (+5V), pin 12 = GND.
+a[0]  2 in
+a[1]  3 in
+a[2]  4 in
+a[3]  5 in
+y[0] 14 out
+y[1] 15 out
+y[2] 16 out
+y[3] 17 out

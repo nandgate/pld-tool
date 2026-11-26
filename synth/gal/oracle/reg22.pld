@@ -1,0 +1,13 @@
+GAL22V10
+REG22
+
+CLK A0  NC  NC  NC  NC  NC  NC  NC  NC  NC  GND
+NC  Q0  Q1  NC  NC  NC  NC  NC  NC  NC  NC  VCC
+
+Q0.R = A0
+Q1.R = Q0
+
+DESCRIPTION
+registered GAL22V10 bit-exact probe: D-FF (Q0<=A0) + register feedback (Q1<=Q0),
+single-literal D so active-high — matches GALasm bit-for-bit. Proves the per-OLMC
+S1(ac1)=0 registered encoding and that the OE row stays always-on.

@@ -1,0 +1,19 @@
+GAL16V8
+PROBE16
+
+NC  A0  A1  A2  A3  A4  A5  A6  A7  GND
+NC  O0  O1  O2  O3  O4  O5  O6  O7  VCC
+
+O0 = A0
+O1 = A1
+O2 = A2
+O3 = A3
+O4 = A4
+O5 = A5
+O6 = A6
+O7 = A7
+
+DESCRIPTION
+
+GAL16V8 simple-mode layout proof: one single literal per OLMC (matches
+test/probe16.{v,pins}). Bit-exact reference for the gal16v8 descriptor.

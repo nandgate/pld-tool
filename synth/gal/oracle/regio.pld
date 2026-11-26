@@ -1,0 +1,13 @@
+GAL22V10
+REGIO
+
+CLK OE  A0  NC  NC  NC  NC  NC  NC  NC  NC  GND
+NC  Q   NC  NC  NC  NC  NC  NC  NC  NC  NC  VCC
+
+Q.R = A0
+Q.E = OE
+
+DESCRIPTION
+registered GAL22V10 output with a per-pin tri-state OE: the flop drives the pad
+through its own output-enable product term (Q.E), proving registered + OE coexist
+on one macrocell. Single-literal D and OE => bit-exact vs GALasm.

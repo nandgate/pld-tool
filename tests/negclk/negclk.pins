@@ -1,0 +1,13 @@
+# negclk.pins - a falling-edge register.
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+CLK        4   clk              #  -   GCLK2 — the net whose invert fuse this design sets
+RSTn       3   clr              #  -   GCLR (async, active low)
+D          2   in               #  -   input-only pad (OE1)
+Q          7   out              #  A   first stage
+S          6   out              #  A   second stage

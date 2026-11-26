@@ -1,0 +1,30 @@
+# cmpshift.pins - comparisons and shifts.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#
+# ROW ORDER MATTERS: build/cmpshift.truth names its columns by the order of
+# the `in` rows and then the `out` rows here, and synth/atf15xx/logicic.py
+# reads it that way.
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+A0         2   in               #  -   input-only pad (OE1)
+A1         4   in               #  -   GCLK2 pad used as ordinary logic
+A2         8   in               #  A
+A3        10   in               #  A
+B0        17   in               #  B
+B1        18   in               #  B
+B2        28   in               #  C
+B3        29   in               #  C
+LT        30   out              #  C   a < b unsigned
+LE        31   out              #  D   a <= b
+SGT       32   out              #  D   $signed(a) > $signed(b)
+LTK       33   out              #  D   a < 10 (constant)
+GEK        1   out              #  D   a >= 3 (constant)
+SH0        5   out              #  A   (a >> b[1:0])[0]
+SH1        6   out              #  A   (a >> b[1:0])[1]
+SH2        7   out              #  A   (a >> b[1:0])[2]

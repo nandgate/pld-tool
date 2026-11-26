@@ -1,0 +1,35 @@
+# pubhost.pins - pin specification.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+
+# --- clocks, reset, enable ------------------------------------------------
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+CLK        4   clk              #  -   GCLK2 - clocks units 0 and 1
+RSTn       3   clr              #  -   CLR (dedicated, input-only)
+GATE       5   in               #  A   ordinary I/O pin => PRODUCT-TERM clock
+#                                       (PT4) for every register in units 2, 3
+EN        17   in               #  B   tri-state output enable for T0..T3
+START      2   in               #  -
+
+# --- the shared strap decode ----------------------------------------------
+SEL0      30   in               #  C   strap bit 0 \ decoded ONCE, four ways,
+SEL1      33   in               #  D   strap bit 1 / feeding all four units
+
+# --- observable state -----------------------------------------------------
+T0         6   out              #  A   unit 0 TICK - TRI-STATE (OE on PT5)
+T1        18   out              #  B   unit 1 TICK - TRI-STATE
+T2        29   out              #  C   unit 2 TICK - TRI-STATE, PT-clocked unit
+T3        32   out              #  D   unit 3 TICK - TRI-STATE, PT-clocked unit
+Z0         7   out              #  A   unit 0 ZERO
+Z1        28   out              #  C   unit 1 ZERO
+Z2        31   out              #  D   unit 2 ZERO
+Z3         8   out              #  A   unit 3 ZERO

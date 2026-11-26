@@ -1,0 +1,34 @@
+# setclr.pins - pin specification.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+
+# --- clock and the dual-purpose reset -------------------------------------
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+CLK        4   clk              #  -   GCLK2 (dedicated, input-only)
+RSTn       3   clr              #  -   CLR pad. Drives BOTH the global clear
+#                                       net (-> C0 goes to 0) AND the PT5
+#                                       async-set literal (-> P0/P1/S go to 1).
+#                                       `designs/aset` shows a `clr` pin can
+#                                       also feed a product term; the fuse check
+#                                       before programming confirms it here.
+
+# --- data inputs ----------------------------------------------------------
+A          5   in               #  A
+B         17   in               #  B
+C         30   in               #  C
+
+# --- observable state -----------------------------------------------------
+P0        33   out              #  D   PINNED async-set register (SPIchip O[])
+P1         6   out              #  A   PINNED async-set register
+Y         18   out              #  B   s & A - combinational reader of the
+Z         29   out              #  C   s | B BURIED async-set register
+C0        32   out              #  D   CONTROL: global-clear reset to 0

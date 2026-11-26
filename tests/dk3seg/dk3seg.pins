@@ -1,0 +1,26 @@
+# dk3seg.pins - pin specification.
+#
+# ATF15XX-DK3 pins in TQFP44, from the board's user guide.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+#
+# --- clock and clear (as in dk3cnt and dk3clr) -----------------------------
+# Jumpers: JP-GCLK in the GCLK1 position, JPGCLR fitted.
+CLK    37   clk           #  DK3 2 MHz oscillator via JP-GCLK
+RSTn   39   clr           #  DK3 SW-GCLR, active low
+#
+# --- 7-segment display DSP1, ACTIVE LOW (common anode) ---------------------
+# Needs jumper JPDSP1 fitted, which ties DSP1's anodes to VccIO. Pin numbers
+# are from the kit user guide's Table 1, 44-pin TQFP column. DSP2 and DSP3 are
+# NC on a 44-pin part; DSP4 is the other connected digit and is not used here.
+SEGA   27   out
+SEGB   33   out
+SEGC   30   out
+SEGD   21   out
+SEGE   18   out
+SEGF   23   out
+SEGG   20   out
+SEGDP  31   out

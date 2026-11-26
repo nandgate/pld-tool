@@ -1,0 +1,33 @@
+# sharecnt.pins - pin specification.
+#
+# NOTE what is NOT here: any counter bit and any FSM state bit. All four units'
+# cnt[4:0] and state[1:0] - 28 registers - are deliberately unpinned so they land
+# in buried macrocells, read back through the array by the eight pinned
+# observables. Pinning a state bit to make debugging easier changes what is
+# being measured.
+
+# --- control, host-driven, shared by all four units -----------------------
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+CLK        4   clk              #  -   GCLK2 (dedicated, input-only)
+RSTn       3   clr              #  -   CLR (dedicated, input-only)
+START      2   in               #  -
+SEL0       5   in               #  A   strap bit 0 \ decoded ONCE, four ways,
+SEL1      17   in               #  B   strap bit 1 / feeding all four units
+
+# --- derived observables: TICK per unit (registered, fires on reload) ------
+T0        30   out              #  C   unit 0
+T1        33   out              #  D   unit 1
+T2         6   out              #  A   unit 2
+T3        18   out              #  B   unit 3
+
+# --- derived observables: ZERO per unit (combinational, reads buried bits) -
+Z0        29   out              #  C   unit 0
+Z1        32   out              #  D   unit 1
+Z2         7   out              #  A   unit 2
+Z3        28   out              #  C   unit 3

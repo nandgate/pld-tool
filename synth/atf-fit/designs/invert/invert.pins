@@ -1,0 +1,6 @@
+# invert.pins - pins for the bare inverter.
+# a on a plain input pad, y on a driven output pad. Avoid clk(35/37/40)/clr(39)/
+# JTAG(1,7,26,32) pins.
+
+a   2   in
+y  44   out

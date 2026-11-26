@@ -1,0 +1,11 @@
+# goefb.pins - GOE1 driven from a macrocell feedback.
+board breakout
+
+OE         2   in
+A          5   in
+B         17   in
+EN         7   out            # DIP 7 = TQFP 44 = pad M11 = MC11, a GOE1 source
+Y0        30   out
+Y1        33   out
+Y2         6   out
+Y3        18   out

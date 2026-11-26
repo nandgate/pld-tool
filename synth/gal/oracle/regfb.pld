@@ -1,0 +1,12 @@
+GAL16V8
+REGFB
+
+Clock A0  NC  NC  NC  NC  NC  NC  NC  GND
+/OE   NC  NC  NC  NC  NC  NC  Q1  Q0  VCC
+
+Q0.R = A0
+Q1.R = Q0
+
+DESCRIPTION
+registered feedback bit-exact probe: Q1 D = Q0 (register feedback of pin19 =
+OLMC0 -> col 2). Single literal => active-high, bit-exact.

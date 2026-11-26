@@ -1,0 +1,29 @@
+# negdly.pins - `negclk` plus an extra logic level in the Q->S path.
+#
+# Q and S keep negclk's EXACT pins (44 and 43) so the inserted level is the
+# only difference between the two designs. G/H/I are the three inputs that
+# make the XOR too wide to inline; the trace holds them at 0 throughout.
+#
+# Column order here IS the column order of build/negdly.truth and of the
+# logicic vector file. Nothing restates it.
+# `set xor off` is NECESSARY. With the macrocell's XOR gate available the
+# packer folds Qd's eight-term cover into THREE product terms inside S's own
+# macrocell and buries nothing. Denying it the XOR forces the full SOP, which
+# cannot sit in one macrocell beside an async reset.
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+set xor off
+
+#                          TQFP  blk
+CLK        4   clk              #      - GCLK2 — the net whose invert fuse this design sets
+RSTn       3   clr              #      - GCLR (async, active low)
+D          2   in               #      - input-only pad (OE1)
+G          5   in               #      A held 0 — widens Qd so it cannot inline
+H          8   in               #      A held 0
+I         11   in               #      A held 0
+Q          7   out              #      A first stage — negclk's pin
+S          6   out              #      A second stage — negclk's pin

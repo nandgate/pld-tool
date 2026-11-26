@@ -1,0 +1,8 @@
+# signal  pin  role
+A0  1  in
+A1  2  in
+A2  3  in
+A3  4  in
+O0  14 out
+O1  15 out
+O2  16 out

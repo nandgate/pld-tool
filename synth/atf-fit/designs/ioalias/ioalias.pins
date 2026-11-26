@@ -1,0 +1,5 @@
+# ioalias.pins - both pins are declared, and both must survive the fit.
+a   2  in
+oe  3  in
+p  44  io
+y  43  out

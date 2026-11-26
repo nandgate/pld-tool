@@ -1,0 +1,28 @@
+# tristate.pins - pin specification.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+#
+# OE sits on TQFP 38. That pad is the device's dedicated OE1 input, but there is
+# no `.pins` role for the global OE net, so it is declared a plain `in` and
+# feeds the per-pin OE product terms inferred from `1'bz` in the RTL.
+
+# --- inputs ---------------------------------------------------------------
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+OE         2   in               #  -
+A          5   in               #  A
+B         17   in               #  B
+
+# --- tristate outputs (high-Z is checked as a `Z`) -------------------------
+Y0        30   out              #  C
+Y1        33   out              #  D
+Y2         6   out              #  A
+Y3        18   out              #  B

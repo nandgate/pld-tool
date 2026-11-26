@@ -1,0 +1,24 @@
+# burcnt.pins - pin specification.
+#
+# NOTE what is NOT here: the counter bits. cnt[4:0] is deliberately unpinned so
+# it lands in buried macrocells, which is the one variable this design changes
+# relative to tests/divcnt/. Do not add them.
+
+# --- control, host-driven -------------------------------------------------
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+CLK        4   clk              #  -   GCLK2 (dedicated, input-only)
+RSTn       3   clr              #  -   CLR (dedicated, input-only)
+START      2   in               #  -
+SEL        5   in               #  A   strap: period 9 or 21
+
+# --- derived observables --------------------------------------------------
+S0        17   out              #  B   state[0]
+S1        30   out              #  C   state[1]
+TICK      33   out              #  D   registered, pulses on reload
+ZERO       6   out              #  A   combinational (cnt == 0)

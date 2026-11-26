@@ -1,0 +1,20 @@
+# blkone.pins - all five readers in BLOCK A (TQFP 42, 43, 44, 2 and 5). The
+# inputs are kept off TQFP 2 to free it for a reader.
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+A          2   in               #  -   input-only pad (OE1)
+B         18   in               #  B
+C         17   in               #  B
+D         32   in               #  D
+E         28   in               #  C
+F         31   in               #  D
+Y0         5   out              #  A   S & E
+Y1         6   out              #  A   S & ~E
+Y2         7   out              #  A   S & F
+Y3         8   out              #  A   S & ~F
+Y5        10   out              #  A   S & ~(E^F)

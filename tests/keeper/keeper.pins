@@ -1,0 +1,25 @@
+# keeper.pins — the pin map for the bus-keeper design.
+#
+# `set keeper on` is a SINGLE CHIP-WIDE fuse (`config/termination`), not a per-pin
+# attribute — the ATF1504AS has no per-macrocell keeper (that exists only on the
+# ATF15xxBE parts). So this file's `set` line is the whole device under test and
+# the pin rows only give the host something to watch.
+#
+# `y` is tri-state (the OE is inferred from the RTL's `1'bz`, never declared
+# here), which is how the host gets the pad into high-Z on demand.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+d          2   in               #  -   input-only pad (OE1)
+en         4   in               #  -   input-only pad (CLK2/OE2)
+y         17   out              #  B   tri-state; the pad being watched
+
+set keeper on

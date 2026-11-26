@@ -1,0 +1,17 @@
+# probe20 — GAL20V8 simple-mode probe (mirrors oracle/probe20.pld).
+a0 2 in
+a1 3 in
+a2 4 in
+a3 5 in
+a4 6 in
+a5 7 in
+a6 8 in
+a7 9 in
+o0 15 out
+o1 16 out
+o2 17 out
+o3 18 out
+o4 19 out
+o5 20 out
+o6 21 out
+o7 22 out

@@ -1,0 +1,12 @@
+# Yosys generic synthesis for breakout_test.v
+#
+# Invoke via:  make synth
+# Generic (no specific CPLD target). `make atf-fit` uses its own word-level
+# Yosys invocation (synth/project.mk).
+
+read_verilog -I build breakout_test.v
+hierarchy -check -top breakout_test
+synth -top breakout_test
+stat
+write_verilog -noattr build/breakout_test_netlist.v
+write_json build/breakout_test.json

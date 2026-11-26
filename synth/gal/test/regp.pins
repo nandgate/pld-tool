@@ -1,0 +1,6 @@
+# regp — GAL16V8 registered probe (mirrors oracle/regp.pld). clk = pin 1.
+clk  1  clk
+a0   2  in
+a1   3  in
+q0  19  out
+q1  18  out

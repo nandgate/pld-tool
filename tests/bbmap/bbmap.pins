@@ -1,0 +1,27 @@
+# bbmap.pins - the wiring control's pins (width 6; see bbmap.v).
+#
+# PINS ARE BREAKOUT DIP NUMBERS - the numbers printed on the socket, the only
+# numbering that can be physically counted.
+#
+# COLUMN ORDER MATTERS: logicic.py names the truth table's columns from this
+# file's row order - `in` rows first, then `out` rows.
+#
+# Inputs and outputs are never adjacent, so a short between neighbouring rows
+# cannot look like a pass.
+
+board breakout
+
+# --- inputs: driven by the tester -------------------------------------------
+I0      2   in
+I1      5   in
+I2     12   in
+I3     25   in
+I4     30   in
+I5      7   in
+# --- outputs: read by the tester --------------------------------------
+Y0     10   out
+Y1     18   out
+Y2     28   out
+Y3     36   out
+Y4     16   out
+Y5     34   out

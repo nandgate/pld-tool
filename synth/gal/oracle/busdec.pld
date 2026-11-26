@@ -1,0 +1,16 @@
+GAL22V10
+BUSDEC
+
+A0  A1  A2  A3  NC  NC  NC  NC  NC  NC  NC  GND
+NC  Y0  Y1  Y2  Y3  NC  NC  NC  NC  NC  NC  VCC
+
+
+Y0 = A0 & A1
+Y1 = A2 # A3
+Y2 = /A0 & A3
+Y3 = A0 & A1 & A2 & A3
+
+
+DESCRIPTION
+
+bus-port GAL22V10 design for bus-signal validation

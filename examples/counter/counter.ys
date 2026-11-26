@@ -1,0 +1,11 @@
+# Yosys synthesis script for counter.v
+#
+# Invoke via:  make synth   (which ensures build/ exists first)
+# Or in the container: mkdir -p build && yosys -q counter.ys
+
+read_verilog counter.v
+hierarchy -check -top counter
+synth -top counter
+stat
+write_verilog -noattr build/counter_netlist.v
+write_json build/counter.json

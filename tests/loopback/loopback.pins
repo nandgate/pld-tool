@@ -1,0 +1,28 @@
+# loopback.pins - pin specification.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+#
+# Block spread: ONE input and ONE output in each of blocks A, B, C and D, so
+# the test exercises inter-block UIM routing.
+
+# --- inputs --------------------------------------------------------------
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+A          8   in               #  A
+B         17   in               #  B
+C         30   in               #  C
+D         31   in               #  D
+
+# --- outputs -------------------------------------------------------------
+Y0         5   out              #  A
+Y1        18   out              #  B
+Y2        29   out              #  C
+Y3        33   out              #  D

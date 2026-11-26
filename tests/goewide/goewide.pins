@@ -1,0 +1,10 @@
+# goewide.pins - one wide enable shared by four tri-state pads.
+board breakout
+
+A          2   in
+B          5   in
+C         17   in
+Y0        30   out
+Y1        33   out
+Y2         6   out
+Y3        18   out

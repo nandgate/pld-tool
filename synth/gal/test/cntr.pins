@@ -1,0 +1,9 @@
+# cntr — 4-bit up-counter with async reset on the GAL22V10 (24-pin DIP).
+# clk on the dedicated register clock (pin 1); rst feeds the global AR term.
+# q[0]=LSB on pin 14 (OLMC 0) .. q[3] on pin 17 (OLMC 3).
+clk   1  clk
+rst   2  in
+q[0] 14  out
+q[1] 15  out
+q[2] 16  out
+q[3] 17  out

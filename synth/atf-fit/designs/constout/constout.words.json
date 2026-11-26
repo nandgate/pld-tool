@@ -1,0 +1,126 @@
+{
+ "creator": "atf-fit words.py",
+ "modules": {
+  "constout": {
+   "attributes": {
+    "top": "00000000000000000000000000000001",
+    "src": "constout.v:7.1-11.10"
+   },
+   "ports": {
+    "a": {
+     "direction": "input",
+     "bits": [
+      2
+     ]
+    },
+    "b": {
+     "direction": "input",
+     "bits": [
+      3
+     ]
+    },
+    "y": {
+     "direction": "output",
+     "bits": [
+      4
+     ]
+    },
+    "z": {
+     "direction": "output",
+     "bits": [
+      "0"
+     ]
+    },
+    "w": {
+     "direction": "output",
+     "bits": [
+      "1"
+     ]
+    }
+   },
+   "cells": {
+    "$w$and$1": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000010",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "1010"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       2,
+       3
+      ],
+      "Y": [
+       5
+      ]
+     }
+    },
+    "$w$out$y$0": {
+     "hide_name": 1,
+     "type": "$sop",
+     "parameters": {
+      "WIDTH": "00000000000000000000000000000001",
+      "DEPTH": "00000000000000000000000000000001",
+      "TABLE": "10"
+     },
+     "attributes": {},
+     "port_directions": {
+      "A": "input",
+      "Y": "output"
+     },
+     "connections": {
+      "A": [
+       5
+      ],
+      "Y": [
+       4
+      ]
+     }
+    }
+   },
+   "netnames": {
+    "$w$and$1$y": {
+     "hide_name": 1,
+     "bits": [
+      5
+     ],
+     "attributes": {}
+    },
+    "a": {
+     "hide_name": 0,
+     "bits": [
+      2
+     ],
+     "attributes": {
+      "src": "constout.v:7.23-7.24"
+     }
+    },
+    "b": {
+     "hide_name": 0,
+     "bits": [
+      3
+     ],
+     "attributes": {
+      "src": "constout.v:7.32-7.33"
+     }
+    },
+    "y": {
+     "hide_name": 0,
+     "bits": [
+      4
+     ],
+     "attributes": {
+      "src": "constout.v:7.42-7.43"
+     }
+    }
+   }
+  }
+ }
+}

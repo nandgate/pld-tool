@@ -1,0 +1,8 @@
+# toolcov on GAL20V8 — same toolcov.v design, outputs on OLMC pins 15-19.
+a      2 in
+b      3 in
+zero  15 out
+one   16 out
+buf_a 17 out
+inv_a 18 out
+sop   19 out

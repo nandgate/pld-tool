@@ -1,0 +1,4 @@
+clk   37  clk
+rstn  39  clr
+d      2  in
+q     44  out

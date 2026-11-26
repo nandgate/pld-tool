@@ -1,0 +1,17 @@
+# constout.pins - outputs tied to constants.
+#
+# `z` is held low and `w` high with no logic behind them at all. Both cost a
+# macrocell (the pad needs a driver) and ZERO product terms: the sum of an empty
+# cover is 0, and the macrocell's XOR invert makes it 1.
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+a          2   in               #  -   input-only pad (OE1)
+b          8   in               #  A
+y          7   out              #  A   a & b - the real logic, next to them
+z          6   out              #  A   constant 0
+w          5   out              #  A   constant 1

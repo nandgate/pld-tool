@@ -1,0 +1,13 @@
+GAL16V8
+CPLXP
+
+NC  A0  A1  A2  A3  NC  NC  NC  NC  GND
+NC  O0  NC  NC  NC  NC  NC  NC  O7  VCC
+
+O0 = A0
+O7.T = A1
+O7.E = A2 & A3
+
+DESCRIPTION
+bit-exact complex probe: O0 always-on (OE=VCC), O7 tri-state with 2-literal OE.
+Single-literal data => active-high, so abc and GALasm agree bit-for-bit.

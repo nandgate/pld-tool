@@ -1,0 +1,52 @@
+# spichip.pins - the frozen spiChip pin map.
+#
+#   board <name>                             pin numbers are that board's
+#   <signal>  <pin>  <role>  [attr ...]      a pin
+#   set <option> <value>                     a device-global option
+#
+# Pins are breakout DIP numbers (`board breakout` below). Every pin is fixed, so
+# the fit is held to the wired board's pinout.
+
+board breakout
+
+# The fit depends on these (all three are the fitter's defaults; stated to
+# document the dependency).
+set xor      on
+set foldback on
+set optimize on
+
+# I/O bus-keeper off (explicit): floating pads are not held at their last level.
+set keeper   off
+
+# --- Host data bus (true bidirectional: driven on read, read on write) ------
+D[0]    14  io
+D[1]    13  io
+D[2]    25  io
+D[3]    26  io
+D[4]    19  io
+D[5]    35  io
+D[6]    36  io
+D[7]    34  io
+# --- Parallel output port ---------------------------------------------------
+O[0]    30  out
+O[1]    29  out
+O[2]    28  out
+O[3]    27  out
+# --- SPI master -------------------------------------------------------------
+SCK     12  out
+MOSI     6  out
+MISO     8  in
+ACTn     5  out
+# --- Host bus control -------------------------------------------------------
+A0      11  in
+CEn     16  in
+CSn     18  in
+RDn      4  in
+WRn      1  in
+RSTn     3  clr
+CLK     38  clk
+# --- Straps / misc inputs ---------------------------------------------------
+DIV0     9  in
+DIV1    10  in
+H       17  in
+IN0      7  in

@@ -1,0 +1,22 @@
+# dlatch.pins - the pin map for the transparent-latch design.
+#
+# The cell under test is the macrocell's `storage` fuse in its other value. Two
+# latches, one per gate path: `en_g` is a `clk` pin so its gate rides a global
+# net, `en_p` is an ordinary input so its gate costs PT4. Everything else about
+# the two cells is identical, which is what makes the pair a comparison.
+#
+# The two outputs sit in DIFFERENT BLOCKS (B and C) and the PT gate's pad in a
+# third (A), so the gate crosses blocks.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+
+board breakout
+
+#                              blk
+d          2   in               #  -   input-only pad (OE1); the data
+en_g       4   clk              #  -   input-only pad; GCLK2, the GLOBAL gate
+en_p       5   in               #  A   ordinary pad; the PRODUCT-TERM gate
+q_glob    17   out              #  B   the globally-gated latch
+q_pt      30   out              #  C   the PT-gated latch, holding ~d

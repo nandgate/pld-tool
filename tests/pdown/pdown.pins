@@ -1,0 +1,24 @@
+# pdown.pins — the pin map for the PD1 power-down design.
+#
+# TQFP 5 carries PD1. `set pd1 on` reserves it to the fitter, but the test still
+# has to DRIVE it to test the freeze. That is what role `test` is: a vector
+# column and not a placement.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+a          2   in               #  -   input-only pad (OE1)
+PD        10   test             #  A   DIP 10 = TQFP 5 = the PD1 pad. `test`,
+#                                      not `in`: the fixture drives it, and the
+#                                      fitter REFUSES a signal there while pd1
+#                                      is on.
+y         17   out              #  B   the watched output
+
+set pd1 on

@@ -1,0 +1,5 @@
+# regio — GAL22V10 registered + tri-state OE (mirrors oracle/regio.pld).
+clk 1 clk
+oe 2 in
+a0 3 in
+q 14 out

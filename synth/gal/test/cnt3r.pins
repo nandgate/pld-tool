@@ -1,0 +1,8 @@
+# cnt3r — 3-bit counter + sync reset on the GAL16V8 (20-pin DIP).
+# clk on the dedicated register clock (pin 1); q[0]=LSB on pin 19 (OLMC 0).
+# Pin 10 = GND, pin 20 = VCC. Pin 11 is the global /OE in registered mode.
+clk   1  clk
+rst   2  in
+q[0] 19  out
+q[1] 18  out
+q[2] 17  out

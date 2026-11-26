@@ -1,0 +1,15 @@
+GAL22V10
+SP
+
+CLK PRE A0  NC  NC  NC  NC  NC  NC  NC  NC  GND
+NC  Q0  Q1  NC  NC  NC  NC  NC  NC  NC  NC  VCC
+
+SP = PRE
+
+Q0.R = A0
+Q1.R = Q0
+
+DESCRIPTION
+registered GAL22V10 with global SYNC PRESET: on the clock edge, PRE sets every
+registered flop to 1 via the shared SP product term (row 131). D cone is the same
+as reg22 (Q0<=A0, Q1<=Q0). Single-literal D + single-literal SP => bit-exact.

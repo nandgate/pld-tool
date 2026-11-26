@@ -1,0 +1,29 @@
+# divcnt.pins - the fixture copy of tests/divcnt/divcnt.pins, for
+# test/test_fb_tries.py.
+#
+#   <signal>  <pin|auto>  <role>  [attr ...]
+#   set <option> <value>
+#
+# role (REQUIRED): in | out | io | clk | clr
+# 14 general I/O across ALL FOUR blocks, so the design crosses blocks.
+
+# --- control, host-driven -------------------------------------------------
+#
+# Pins are breakout DIP numbers (`board breakout` below).
+#
+
+board breakout
+
+#                              blk
+CLK        4   clk              #  -   GCLK2 (dedicated, input-only)
+RSTn       3   clr              #  -   CLR (dedicated, input-only)
+START      2   in               #  -   dedicated pad used as ordinary logic
+SEL        5   in               #  A   strap: selects the reload period
+
+# --- observable state -----------------------------------------------------
+S0        17   out              #  B   state[0]
+S1        30   out              #  C   state[1] (S0&S1 never occurs)
+C0        33   out              #  D   cnt[0] <- the bit that dies in the bug
+C1         6   out              #  A   cnt[1]
+C2        18   out              #  B
+TICK      29   out              #  C

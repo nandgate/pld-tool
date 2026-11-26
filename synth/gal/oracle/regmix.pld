@@ -1,0 +1,12 @@
+GAL16V8
+REGMIX
+
+Clock A0  A1  A2  NC  NC  NC  NC  NC  GND
+/OE   NC  NC  NC  NC  NC  NC  Q1  C0  VCC
+
+C0   = A0 & A2
+Q1.R = A1
+
+DESCRIPTION
+mixed registered+combinational: C0 comb (pin19), Q1 registered (pin18). Learn AC1
+per-macrocell + whether the comb output steals an OE row in registered mode.

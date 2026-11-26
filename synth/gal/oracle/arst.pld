@@ -1,0 +1,15 @@
+GAL22V10
+ARST
+
+CLK A0  RST NC  NC  NC  NC  NC  NC  NC  NC  GND
+NC  Q0  Q1  NC  NC  NC  NC  NC  NC  NC  NC  VCC
+
+AR = RST
+
+Q0.R = A0
+Q1.R = Q0
+
+DESCRIPTION
+registered GAL22V10 with global async-reset: D-FF (Q0<=A0) + register feedback
+(Q1<=Q0), both async-reset to 0 by the shared AR product term. Single-literal D
+and single-literal AR so it matches GALasm bit-for-bit.
