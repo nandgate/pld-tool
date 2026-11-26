@@ -59,7 +59,7 @@ The RTL can take counts from the pin file instead of restating them: include
 A `board <name>` line before the first row makes the pin numbers that board's,
 translated by `<name>-map.txt` beside the `.pins`, else `boards/<name>-map.txt`.
 The projects in `tests/` use `board breakout`, a TQFP44-to-DIP40 adapter for
-the TL866 socket.
+the TL866 socket: [ATF150x-breakout](https://github.com/nandgate/ATF150x-breakout).
 
 ## The socket test (`make test`)
 

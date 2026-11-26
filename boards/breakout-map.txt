@@ -1,4 +1,5 @@
 # breakout-map.txt - the ATF1504AS breakout board, DIP 40 socket -> TQFP44.
+# The board: https://github.com/nandgate/ATF150x-breakout
 #
 # Board support for `board breakout` in a `<top>.pins`. Read by
 # synth/atf15xx/pinsfile.py; every tool that needs it goes through there.
