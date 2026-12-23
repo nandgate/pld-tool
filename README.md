@@ -73,7 +73,7 @@ make test       play the design's vectors at the part in the TL866 socket
 make help       every target
 ```
 
-An ATF15xx needs 5 V on it to be programmed; the Nano does not power it.
+Run the ATF15xx at the same logic level as the Arduino that programs it.
 
 ## Testing on the part
 
