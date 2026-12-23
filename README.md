@@ -112,7 +112,13 @@ svf_player/        the Arduino Nano JTAG player
 boards/            board pin maps
 docker/            the image
 examples/          example projects: counter, alu (ATF1504AS), dk3gate (ATF1502AS),
-                   gal_counter (GAL22V10)
+                   gal_counter (GAL22V10); and for the breakout on a breadboard:
+                     blinky           an LED
+                     variable_blinky  an LED with a speed knob
+                     dimmer           an LED with a brightness knob
+                     scanner          a light sweeping along eight LEDs
+                     bargraph         eight LEDs showing the knob's position
+                     button_counter   counts presses, debouncing on or off
 tests/             the fitter's regression designs, one project each
 ```
 

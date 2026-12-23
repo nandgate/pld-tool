@@ -1,0 +1,21 @@
+# scanner.pins - pin map, in breakout DIP numbers.
+#
+# The clock is the breakout's 4 MHz oscillator: DIP 38, joined to it by the
+# board's jumper. The eight LEDs are in a row, DIP 6 to 13.
+board breakout
+
+clk       38   clk
+rst_n      3   clr
+knob       5   io
+led[0]     6   out
+led[1]     7   out
+led[2]     8   out
+led[3]     9   out
+led[4]    10   out
+led[5]    11   out
+led[6]    12   out
+led[7]    13   out
+
+# A released pin must float, or the capacitor cannot charge: the bus keeper
+# would hold the knob pin at the low level it last drove.
+set keeper off

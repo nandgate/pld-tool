@@ -7,9 +7,9 @@ quantity that later has to fit a GAL/PAL macrocell's PT budget.
 
 Combinational and registered logic are both supported. The register
 is a rising-edge D-flip-flop on one global clock; a GAL22V10 also has a global
-async reset ($_DFF_PP0_ -> AR) and sync preset ($_SDFF_PP1_ -> SP). check_sequential
-accepts exactly those flop shapes (device-neutrally) and rejects everything else
-(latch, async SET, SR, memory, a second clock) with a clear error; whether a given
+async reset or set of either polarity (-> AR) and sync preset ($_SDFF_PP1_ -> SP).
+check_sequential accepts exactly those flop shapes (device-neutrally) and rejects
+everything else (latch, SR, memory, a second clock) with a clear error; whether a given
 reset/preset actually maps is the device's call, made downstream in assemble.py.
 
 Platform-neutral: pure Python + a portable Yosys --
@@ -90,9 +90,9 @@ def load_module(json_path, top):
 # a shared active-high sync preset-to-1 (-> SP). Device-neutral front.py accepts
 # these shapes; assemble.py rejects them for parts without the term.
 ACCEPTED_DFFS = ("$_DFF_P_", "$_DFF_PP0_", "$_DFF_PP1_", "$_SDFF_PP1_")
-# Also passed through: a falling-edge clock and an active-low async control. No
-# GAL register has them; assemble.py refuses them by name, so the error names the
-# register.
+# Also passed through: an active-low async reset or set, which assemble.py maps to
+# the AR term's complement, and a falling-edge clock, which no GAL register has;
+# assemble.py refuses that by name, so the error names the register.
 ACCEPTED_DFFS += ("$_DFF_N_",) + tuple(f"$_DFF_{e}{r}{v}_" for e in "PN" for r in "PN"
                                        for v in "01" if (e, r) != ("P", "P"))
 
@@ -197,7 +197,9 @@ def report(mod, top):
             # D net; note the global AR (async $_DFF_PP0_) or SP (sync $_SDFF_PP1_).
             if cell and cell["type"] in ACCEPTED_DFFS:
                 reg = {"$_DFF_PP0_": "  [reg+AR]",
+                       "$_DFF_PN0_": "  [reg+AR, active-low]",
                        "$_DFF_PP1_": "  [reg+AS]",
+                       "$_DFF_PN1_": "  [reg+AS, active-low]",
                        "$_SDFF_PP1_": "  [reg+SP]"}.get(cell["type"], "  [reg]")
                 src_net = cell["connections"]["D"][0]
                 cell = drv.get(src_net)

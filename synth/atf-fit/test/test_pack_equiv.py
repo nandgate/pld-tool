@@ -38,6 +38,7 @@ gets in:
     ATF_FIT_EQUIV_CYCLES=60 ATF_FIT_EQUIV_SEEDS=3 python3 test/test_pack_equiv.py
 """
 
+import hashlib
 import json
 import multiprocessing
 import os
@@ -84,6 +85,28 @@ def have_container():
 def sh(script):
     return subprocess.run(["docker", "exec", "yosys-dev", "bash", "-lc", script],
                           capture_output=True, text=True)
+
+
+def to_container(text, work, name):
+    """Put `text` in the container as `/tmp/<name>`; returns None, or an error.
+
+    It travels as a file on the /share mount, and the container can see such a
+    file stale or cut short just after the host writes it. So the host file gets
+    a name never used before, and the container's copy must match its checksum
+    before anything reads it: a few tries, then an error that says so."""
+    src = work / f"{uuid.uuid4().hex}_{name}"
+    src.write_text(text)
+    want = hashlib.sha256(src.read_bytes()).hexdigest()
+    try:
+        r = sh(f"for i in $(seq 20); do cp /share/{src.resolve().relative_to(REPO)} "
+               f"/tmp/{name} && echo '{want}  /tmp/{name}' | sha256sum -c --status "
+               f"&& exit 0; sleep 0.25; done; exit 1")
+    finally:
+        src.unlink()
+    if r.returncode:
+        return (f"the container's copy of {name} never matched the host's: "
+                f"{r.stderr.strip()[:200]}")
+    return None
 
 
 # -- GATE side: evaluate pack()'s covers -------------------------------------
@@ -503,11 +526,12 @@ def netlist_trace(words_json, in_sigs, out_sigs, stim, cycles, work, clocks,
           + "    initial begin\n"
           + "\n".join(body) + "\n"
           + "        $finish;\n    end\nendmodule\n")
-    tbp = work / f"tb_pack_equiv_{_tag()}.v"
-    tbp.write_text(tb)
-    rel_tb = tbp.resolve().relative_to(REPO)
+    tbn = f"tb_pack_equiv_{_tag()}.v"
+    err = to_container(tb, work, tbn)
+    if err:
+        return None, err
     vvp = f"/tmp/pe_{_tag()}.vvp"
-    r = sh(f"iverilog -g2012 -o {vvp} /share/{rel_tb} {v} "
+    r = sh(f"iverilog -g2012 -o {vvp} /tmp/{tbn} {v} "
            f"/usr/share/yosys/simcells.v && vvp {vvp}")
     if r.returncode:
         return None, f"iverilog/vvp: {(r.stderr or r.stdout).strip()[:300]}"

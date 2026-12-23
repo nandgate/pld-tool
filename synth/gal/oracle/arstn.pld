@@ -1,0 +1,14 @@
+GAL22V10
+ARSTN
+
+CLK A0  RSTN NC  NC  NC  NC  NC  NC  NC  NC  GND
+NC  Q0  Q1   NC  NC  NC  NC  NC  NC  NC  NC  VCC
+
+AR = /RSTN
+
+Q0.R = A0
+Q1.R = Q0
+
+DESCRIPTION
+arst with an active-low async reset: AR is the complement literal /RSTN. Same
+D cone as arst (Q0<=A0, Q1<=Q0), so the two differ only in the AR row.

@@ -1,0 +1,6 @@
+# arstn — GAL22V10 registered + active-low async reset (mirrors oracle/arstn.pld).
+clk   1  clk
+a0    2  in
+rstn  3  in
+q0   14  out
+q1   15  out

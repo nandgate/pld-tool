@@ -56,8 +56,11 @@ DESIGNS = [
     ("reg22",    "test/reg22.v",    "test/reg22.pins",    "GAL22V10", 4),
     ("arst",     "test/arst.v",     "test/arst.pins",     "GAL22V10", 10),
     ("aset",     "test/aset.v",     "test/aset.pins",     "GAL22V10", 4),
+    ("arstn",    "test/arstn.v",    "test/arstn.pins",    "GAL22V10", 10),
+    ("asetn",    "test/asetn.v",    "test/asetn.pins",    "GAL22V10", 4),
     ("sp",       "test/sp.v",       "test/sp.pins",       "GAL22V10", 4),
     ("regio",    "test/regio.v",    "test/regio.pins",    "GAL22V10", 4),
+    ("regpad",   "test/regpad.v",   "test/regpad.pins",   "GAL22V10", 0),
     ("cntr",     "test/cntr.v",     "test/cntr.pins",     "GAL22V10", 18),
     ("fbex22",   "test/fbex22.v",   "test/fbex22.pins",   "GAL22V10", 0),
 
@@ -78,6 +81,7 @@ DESIGNS = [
     # testable version (sync reset folded into the D cone).
     ("cnt3r",       "test/cnt3r.v",       "test/cnt3r.pins",       "GAL16V8", 10),
     ("demux_latch", "test/demux_latch.v", "test/demux_latch.pins", "GAL16V8", 4),
+    ("regpad16",    "test/regpad16.v",    "test/regpad16.pins",    "GAL16V8", 0),
 
     # GAL20V8. Shares the _galv8 core with the 16V8 but has its own pin map,
     # feedback columns and OLMC range -- specifics only ever checked vs GALasm.
@@ -86,6 +90,7 @@ DESIGNS = [
     ("reg20",    "test/reg20.v",    "test/reg20.pins",    "GAL20V8", 6),
     ("hwtest20", "test/hwtest20.v", "test/hwtest20.pins", "GAL20V8", 0),
     ("cnt20r",   "test/cnt20r.v",   "test/cnt20r.pins",   "GAL20V8", 10),
+    ("regpad20", "test/regpad20.v", "test/regpad20.pins", "GAL20V8", 0),
 ]
 
 
@@ -108,7 +113,9 @@ def build(top, src, pins, device, walk, part, extra=""):
         f"python3 assemble.py build/{top}.json {pins} --top {top} "
         f"  --device {part} --sig {top.upper()[:8]} -o build/{top}.jed >/dev/null && "
         f"python3 logicic.py build/{top}.json {pins} --top {top} "
-        f"  --device {device} {walk_arg} -o build/{top}.logicic.xml")
+        f"  --device {device} {walk_arg} -o build/{top}.logicic.xml && "
+        f"python3 rtlcheck.py build/{top}.logicic.xml {pins} "
+        f"  --json build/{top}.json --top {top} {src}")
     return r.returncode == 0, r.stdout + r.stderr
 
 

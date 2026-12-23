@@ -86,6 +86,14 @@ echo "== oracle validation: assemble.py vs the GALasm reference (oracle/*.jed) =
     python3 front.py --top aset test/aset.v -o build >/dev/null
     python3 assemble.py build/aset.json test/aset.pins --top aset \
         --device GAL22V10 --sig ASET --diff oracle/aset.jed || ORACLE_FAIL=1
+    # arstn, asetn: arst and aset with the control ACTIVE-LOW. Bit-exact. The AR
+    # term is the complement literal /RSTN; nothing else moves.
+    for d in arstn asetn; do
+        python3 front.py --top "$d" "test/$d.v" -o build >/dev/null
+        python3 assemble.py "build/$d.json" "test/$d.pins" --top "$d" \
+            --device GAL22V10 --sig "$(echo "$d" | tr a-z A-Z)" \
+            --diff "oracle/$d.jed" || ORACLE_FAIL=1
+    done
     # sp: shared sync preset -> the SP product term (row 131). Bit-exact. The one
     # sync reset the flow does NOT fold ($_SDFF_PP1_ preserved in synth_sop.ys).
     python3 front.py --top sp test/sp.v -o build >/dev/null

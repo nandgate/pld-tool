@@ -822,8 +822,12 @@ def translate(mod):
         enet = e if isinstance(e, str) else em.drive(el.expr(e))
         a = el.vec(c, "A")
         for i, yb in enumerate(c["connections"]["Y"]):
+            # Constant data (`en ? 1'bz : 1'b0`, an open-drain pad) has no cell
+            # behind it: pass yosys's own constant, as the SOP path does, and
+            # `pack` gives the pad an empty cover.
+            abit = str(a[i][1]) if a[i][0] == "c" else em.drive(a[i])
             em.add(f"$w$tbuf${name}${i}", "$_TBUF_",
-                   {"A": [em.drive(a[i])], "E": [enet], "Y": [yb]},
+                   {"A": [abit], "E": [enet], "Y": [yb]},
                    {"A": "input", "E": "input", "Y": "output"})
 
     # -- output ports not already driven by a register or a pad -----------

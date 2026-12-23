@@ -225,6 +225,8 @@ endif
 $(TEST_XML): $(SOP_JSON) $(PINSPEC) $(GAL_SRCS) $(SETTINGS) $(TRUTH)
 	python3 $(GAL_DIR)/logicic.py $(SOP_JSON) $(PINSPEC) --top $(TOP) \
 	    --device $(DEVICE) $(GAL_TEST) -o $(TEST_XML)
+	python3 $(GAL_DIR)/rtlcheck.py $(TEST_XML) $(PINSPEC) --json $(SOP_JSON) \
+	    --top $(TOP) $(RTL) || { rm -f $(TEST_XML); exit 1; }
 
 jed: $(GAL_JED) $(TEST_XML)
 	@echo

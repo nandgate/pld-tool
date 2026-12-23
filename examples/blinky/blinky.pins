@@ -1,0 +1,9 @@
+# blinky.pins - pin map, in breakout DIP numbers.
+#
+# The clock is the breakout's 4 MHz oscillator: DIP 38, joined to it by the
+# board's jumper.
+board breakout
+
+clk       38   clk
+rst_n      3   clr
+led        6   out

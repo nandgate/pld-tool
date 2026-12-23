@@ -1,0 +1,6 @@
+# regpadx — refused: the flip-flop behind B has no pin.
+CLK 1 clk
+RST 2 in
+WE 3 in
+OE 4 in
+B 23 io

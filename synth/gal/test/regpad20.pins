@@ -1,0 +1,7 @@
+# regpad20 — GAL20V8 registered bus pin that is also read.
+CLK 1 clk
+RST 2 in
+WE 3 in
+OE 4 in
+Q 22 out
+B 21 io

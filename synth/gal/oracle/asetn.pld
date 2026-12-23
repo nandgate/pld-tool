@@ -1,0 +1,14 @@
+GAL22V10
+ASETN
+
+CLK A0  RSTN NC  NC  NC  NC  NC  NC  NC  NC  GND
+NC  Q0  Q1   NC  NC  NC  NC  NC  NC  NC  NC  VCC
+
+AR = /RSTN
+
+/Q0.R = /A0
+Q1.R  = Q0
+
+DESCRIPTION
+aset with an active-low control: AR is /RSTN. Q0 on the inverted OLMC polarity,
+so AR clearing its flop reads 1 at the pin (async set); Q1 is cleared.

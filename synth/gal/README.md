@@ -34,11 +34,13 @@ All three families: combinational outputs up to the cell's product terms (8 to
 16 on the 22V10, 8 on the 16V8/20V8, 7 with an output enable); tri-state outputs
 with a one-term enable; bidirectional `io` pins; rising-edge D flip-flops on the
 pin-1 clock, with clock enables and synchronous resets folded into the D logic.
-Unused cells cannot drive, so unused pins float.
+Unused cells cannot drive, so unused pins float. A flip-flop driving a bus pin
+the design also reads needs an output pin of its own; the bus pin is then a
+tri-state copy of it.
 
 GAL22V10 only: registered and combinational outputs mix freely; an asynchronous
-reset or set (the global AR term, shared by every flip-flop); a synchronous
-preset (the global SP term); a registered output with its own enable; any cell
+reset or set, active-high or active-low (the global AR term, shared by every
+flip-flop); a synchronous preset (the global SP term); a registered output with its own enable; any cell
 pin as an input; `--sig` for the user signature.
 
 GAL16V8/20V8: the mode is chip-wide — simple (always driven, 8 terms), complex
@@ -46,13 +48,14 @@ GAL16V8/20V8: the mode is chip-wide — simple (always driven, 8 terms), complex
 registered outputs share the /OE pin, 11 on the 16V8, 13 on the 20V8).
 
 Anything the part cannot do is refused by name: asynchronous controls on a
-16V8/20V8, a second clock, a latch, a memory, a control wider than one product
-term, more terms than the cell holds.
+16V8/20V8, a falling-edge clock, a second clock, a latch, a memory, a control
+wider than one product term, more terms than the cell holds.
 
 ## The socket test
 
 `make test` plays vectors at the part and checks every pin; the expectations
-come from simulating the RTL netlist, never from the fuse map. Unused macrocell
+come from the RTL netlist, never from the fuse map, and `make` stops if any
+disagrees with the RTL simulated in iverilog (`rtlcheck.py`). Unused macrocell
 pins are expected to float.
 
 Registers power up unknown, so the vectors start by asserting the design's
@@ -92,6 +95,7 @@ its inputs and reference outputs.
 - `front.py` (+ `synth_sop.ys`) — Yosys: one two-level sum of products per output.
 - `assemble.py` — that + the pin file -> `.jed`, and the fit report (`fitreport.py`).
 - `logicic.py` — the socket test vectors.
+- `rtlcheck.py` — those vectors, checked against the RTL in iverilog.
 - `verify.py` — `.jed` -> boolean functions, checked against the RTL or another `.jed`.
 - `devices/` — one fuse-map descriptor per family, registered in
   `devices/__init__.py`; `gal22v10.py` describes the interface.

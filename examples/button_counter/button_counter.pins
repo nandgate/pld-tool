@@ -1,0 +1,18 @@
+# button_counter.pins - pin map, in breakout DIP numbers.
+#
+# The clock is the breakout's 4 MHz oscillator: DIP 38, joined to it by the
+# board's jumper. The eight LEDs are in a row, DIP 6 to 13, as in scanner.
+board breakout
+
+clk        38   clk
+rst_n       3   clr
+debounce   14   in
+button     15   in
+count[0]    6   out
+count[1]    7   out
+count[2]    8   out
+count[3]    9   out
+count[4]   10   out
+count[5]   11   out
+count[6]   12   out
+count[7]   13   out

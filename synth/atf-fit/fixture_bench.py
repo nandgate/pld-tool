@@ -317,7 +317,7 @@ def _program(o, name, hold_seconds):
     return p.returncode == 0 and "Programming OK" in p.stdout
 
 
-def run(name, runs=5, program=True, hold_seconds=45, out=OUT):
+def run(name, runs=5, program=True, hold_seconds=120, out=OUT):
     o = Path(out) / name
     meta = json.loads((o / "bench.json").read_text())
     part = name.upper()

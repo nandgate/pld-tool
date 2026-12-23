@@ -1,0 +1,14 @@
+# variable_blinky.pins - pin map, in breakout DIP numbers.
+#
+# The clock is the breakout's 4 MHz oscillator: DIP 38, joined to it by the
+# board's jumper.
+board breakout
+
+clk       38   clk
+rst_n      3   clr
+knob       5   io
+led        6   out
+
+# A released pin must float, or the capacitor cannot charge: the bus keeper
+# would hold the knob pin at the low level it last drove.
+set keeper off

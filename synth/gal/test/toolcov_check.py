@@ -737,6 +737,85 @@ def run_async_set_22v10():
           and assemble._complement_terms("t", [[]]) == [])
 
 
+def run_active_low_async():
+    """An active-low async reset or set is the AR term's complement literal: rstn
+    (pin 3) clears the COMPLEMENT column of AR_ROW and nothing else. Still refused:
+    any async control on a V8, and a falling-edge clock on every part."""
+    name = "GAL22V10"
+    dev = devices.get(name)
+    print(f"\n[{name} active-low async control]")
+    ar_base = dev.AR_ROW * dev.NUM_COLS
+    rstn_comp = dev.PIN_TO_COL[3 - 1] + 1
+    for top, what in (("arstn", "reset"), ("asetn", "set")):
+        rc, out = run("front.py", "--top", top, f"test/{top}.v", "-o", "build")
+        rc, out = run("assemble.py", f"build/{top}.json", f"test/{top}.pins",
+                      "--top", top, "--device", name, "-o", f"build/_{top}.jed")
+        if rc != 0:
+            check(f"[{name}] {top} assembles", False, out)
+            continue
+        f = assemble.read_jed_fuses(BUILD / f"_{top}.jed")
+        cleared = [c for c in range(dev.NUM_COLS) if f[ar_base + c] == 0]
+        check(f"[{name}] active-low async {what} maps to AR = /RSTN (pin 3)",
+              cleared == [rstn_comp], f"AR row cleared columns = {cleared}")
+
+    rc, out = run("front.py", "--top", "arstn", "test/arstn.v", "-o", "build")
+    p = write_pins("_arstn16.pins", [("clk", 1, "clk"), ("a0", 2, "in"),
+                                     ("rstn", 3, "in"), ("q0", 19, "out"),
+                                     ("q1", 18, "out")])
+    rc, out = run("assemble.py", "build/arstn.json", p, "--top", "arstn",
+                  "--device", "GAL16V8", "-o", "build/_x.jed")
+    check("[GAL16V8] rejects an active-low async reset (no global AR on the V8)",
+          rc != 0 and "async reset" in out and "no global AR" in out, out)
+
+    (BUILD / "_negclk.v").write_text(
+        "module negclk (input wire clk, d, output reg q);\n"
+        "    always @(negedge clk) q <= d;\nendmodule\n")
+    rc, out = run("front.py", "--top", "negclk", "build/_negclk.v", "-o", "build")
+    p = write_pins("_negclk.pins", [("clk", 1, "clk"), ("d", 2, "in"),
+                                    ("q", 14, "out")])
+    rc, out = run("assemble.py", "build/negclk.json", p, "--top", "negclk",
+                  "--device", name, "-o", "build/_x.jed")
+    check(f"[{name}] a falling-edge clock is refused by name",
+          rc != 0 and "'q'" in out and "falling-edge" in out, out)
+
+
+def run_registered_pin_read():
+    """A flip-flop behind a bus pin that the design also reads. A registered cell
+    feeds back its flip-flop, not its pin, so the bus pin must be a combinational
+    copy of the flip-flop's own pin, and Q's D must read the bus pin. With no pin
+    of its own for the flip-flop, the design is refused by name."""
+    print("\n[registered pin read back]")
+    for top, name, q, b in (("regpad", "GAL22V10", 14, 23),
+                            ("regpad16", "GAL16V8", 19, 18),
+                            ("regpad20", "GAL20V8", 22, 21)):
+        dev = devices.get(name)
+        rc, out = run("front.py", "--top", top, f"test/{top}.v", "-o", "build")
+        rc, out = run("assemble.py", f"build/{top}.json", f"test/{top}.pins",
+                      "--top", top, "--device", name, "-o", f"build/_{top}.jed")
+        if rc != 0:
+            check(f"[{name}] {top} assembles", False, out)
+            continue
+        dec = dev.decode(assemble.read_jed_fuses(BUILD / f"_{top}.jed"))
+        check(f"[{name}] the bus pin {b} is a copy of Q's pin {q}",
+              dec.get(b, ([], None))[0] == [[(q, False)]],
+              f"pin {b} decoded terms = {dec.get(b)}")
+        check(f"[{name}] Q's D reads the bus pin {b}",
+              any((b, False) in t for t in dec.get(q, ([], None))[0]),
+              f"pin {q} decoded terms = {dec.get(q)}")
+        if name == "GAL22V10":
+            ci = dev.config_index(dev.olmc_of_pin(b))
+            f = assemble.read_jed_fuses(BUILD / f"_{top}.jed")
+            check(f"[{name}] the bus pin's cell is combinational (ac1=1)",
+                  f[dev.CONFIG_BASE + 2 * ci + 1] == 1, out)
+
+    rc, out = run("front.py", "--top", "regpadx", "test/regpadx.v", "-o", "build")
+    rc, out = run("assemble.py", "build/regpadx.json", "test/regpadx.pins",
+                  "--top", "regpadx", "--device", "GAL22V10", "-o", "build/_x.jed")
+    check("[GAL22V10] a read bus pin whose flip-flop has no pin is refused by name",
+          rc != 0 and "'B' is read back from its pin" in out
+          and "no pin of its own" in out, out)
+
+
 def main():
     print("toolcov_check: tool-coverage regression for synth/gal")
     for cfg in DEVICES:
@@ -750,6 +829,8 @@ def main():
     run_registered_22v10()
     run_olmc_budgets_22v10()
     run_async_set_22v10()
+    run_registered_pin_read()
+    run_active_low_async()
     n = len(_results)
     passed = sum(_results)
     print(f"\ntoolcov_check: {passed}/{n} checks passed "

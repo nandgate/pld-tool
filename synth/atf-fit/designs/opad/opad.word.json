@@ -1,0 +1,157 @@
+{
+  "creator": "Yosys 0.33 (git sha1 2584903a060)",
+  "modules": {
+    "opad": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "opad.v:5.1-9.10"
+      },
+      "ports": {
+        "en": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "d": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "y": {
+          "direction": "output",
+          "bits": [ 4 ]
+        },
+        "z": {
+          "direction": "output",
+          "bits": [ 5 ]
+        },
+        "w": {
+          "direction": "output",
+          "bits": [ 6 ]
+        }
+      },
+      "cells": {
+        "$auto$tribuf.cc:96:run$6": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2 ],
+            "Y": [ 7 ]
+          }
+        },
+        "$ternary$opad.v:6$1": {
+          "hide_name": 1,
+          "type": "$tribuf",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "opad.v:6.14-6.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "EN": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "EN": [ 7 ],
+            "Y": [ 4 ]
+          }
+        },
+        "$ternary$opad.v:7$2": {
+          "hide_name": 1,
+          "type": "$tribuf",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "opad.v:7.14-7.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "EN": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1" ],
+            "EN": [ 7 ],
+            "Y": [ 5 ]
+          }
+        },
+        "$ternary$opad.v:8$3": {
+          "hide_name": 1,
+          "type": "$tribuf",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "opad.v:8.14-8.27"
+          },
+          "port_directions": {
+            "A": "input",
+            "EN": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "EN": [ 2 ],
+            "Y": [ 6 ]
+          }
+        }
+      },
+      "netnames": {
+        "$auto$rtlil.cc:2401:Not$5": {
+          "hide_name": 1,
+          "bits": [ 7 ],
+          "attributes": {
+          }
+        },
+        "d": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "opad.v:5.29-5.30"
+          }
+        },
+        "en": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "opad.v:5.19-5.21"
+          }
+        },
+        "w": {
+          "hide_name": 0,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "opad.v:5.59-5.60"
+          }
+        },
+        "y": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "opad.v:5.39-5.40"
+          }
+        },
+        "z": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "opad.v:5.49-5.50"
+          }
+        }
+      }
+    }
+  }
+}

@@ -79,7 +79,7 @@ The socket powers a board only while minipro runs. To program a board sitting in
 the socket, hold power in the background first, then program:
 
 ```bash
-python3 $PLD_TOOL/synth/atf15xx/powerhold.py --seconds 45 -o build/hold.xml
+python3 $PLD_TOOL/synth/atf15xx/powerhold.py --seconds 120 -o build/hold.xml
 minipro -p POWERHOLD -T --logicic build/hold.xml &    # never kill it; let it end
 make program
 ```

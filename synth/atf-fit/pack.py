@@ -3057,6 +3057,21 @@ def _pack(mod, nm, drv, pins, pins_path, fanout, cuts):
                     oe_goe = _oe_goe_node(oe_cone, oe_goe_nodes, flats, nm, drv)
                 else:
                     oe_goe = None
+                if isinstance(data_net, str):
+                    # A tri-state pad whose data is a constant: `en ? 1'bz : 1'b0`
+                    # is an open-drain pad. The data is an empty cover, inverted
+                    # for 1, as for a constant output; the enable is the pad's
+                    # output enable, as for any tri-state pad.
+                    if data_net not in ("0", "1"):
+                        raise PackError(
+                            f"{p['direction']} {sig}: its tri-state data is the "
+                            f"constant {data_net!r}, which is not 0 or 1.")
+                    design["outputs"][sig] = {
+                        "pin": row["pin"], "cover": [],
+                        "invert": data_net == "1", "toggle": False,
+                        "registered": None, "oe": oe, "oe_goe": oe_goe,
+                        "attrs": row.get("attrs", [])}
+                    continue
                 registered = _registered_spec(
                     clock_net, reset_net, nm, drv, pins, f"output {sig}",
                     set_net=set_net,

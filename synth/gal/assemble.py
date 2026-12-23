@@ -29,10 +29,11 @@ import fitreport
 # single tri-state OE product term, or None (always driven / no per-mc OE).
 # registered = driven by a D-flip-flop. clock_pin = the flop's clock pin (or None).
 # async_reset = the single active-high AR product term for a flop with an async
-# reset-to-0 ($_DFF_PP0_) or an async set-to-1 ($_DFF_PP1_), or None; the GAL22V10
+# reset-to-0 ($_DFF_PP0_, $_DFF_PN0_) or set-to-1 ($_DFF_PP1_, $_DFF_PN1_), or
+# None; an active-low control's term is its complement. The GAL22V10
 # folds it onto the global AR row. AR always clears the FLOP to 0 -- see async_set
 # for how that becomes a 1 at the pad.
-# async_set = this output is an async SET-to-1 ($_DFF_PP1_): the flop stores the
+# async_set = this output is an async SET-to-1 ($_DFF_P?1_): the flop stores the
 # COMPLEMENT of the logical output, so AR clearing it presents 1 at the pin. Its
 # `terms` are therefore a cover of !D and `inverted` is forced True.
 # sync_preset = the single active-high SP product term for a flop with a sync
@@ -259,16 +260,19 @@ def _resolve_oe(label, net, nm, drv, pinmap):
     return terms[0]
 
 
-def _resolve_control(label, net, nm, drv, pinmap, what, term_name):
+def _resolve_control(label, net, nm, drv, pinmap, what, term_name, active_low=False):
     """A global control net (async reset -> AR, or sync preset -> SP) -> a SINGLE
     active-high product term [(pin, neg), ...]. Like the tri-state OE, the term is
-    one product term, so an OR (multi-term) control is rejected. A constant-0
-    control (never active) resolves to None. `what`/`term_name` shape the errors."""
+    one product term, so an OR (multi-term) control is rejected. A control that is
+    never active resolves to None. `active_low`: the control acts while the net is
+    0, so the term is the net's complement. `what`/`term_name` shape the errors."""
     if isinstance(net, str):                     # constant control
-        if net == "0":
-            return None                          # tied low: never active
-        sys.exit(f"assemble: {label!r} {what} is tied high (always active)")
+        if net == ("1" if active_low else "0"):
+            return None                          # never active
+        sys.exit(f"assemble: {label!r} {what} is tied "
+                 f"{'low' if active_low else 'high'} (always active)")
     terms, inverted = _resolve_logic(label, net, nm, drv, pinmap)
+    inverted ^= active_low
     if inverted:
         if len(terms) == 1 and len(terms[0]) == 1:
             pin, neg = terms[0][0]
@@ -291,13 +295,19 @@ def _tbuf_data_enable(cell, ynet):
     return conns["A"][j], conns["E"][0]
 
 
-def _resolve_output_bit(label, net, nm, drv, pinmap):
+def _resolve_output_bit(label, net, nm, drv, pinmap, pad_read=False):
     """One output bit -> an Out. Peels, from the pad inward, an optional tri-state
     buffer ($_TBUF_, the per-pin output-enable) and then an optional register
-    ($_DFF_P_ / $_DFF_PP0_ / $_DFF_PP1_ / $_SDFF_PP1_). The two compose: a
+    (LEGACY_DFFS: plain, async reset or set of either polarity, sync preset).
+    The two compose: a
     registered output can drive the pad through its own OE term (the GAL22V10 keeps
     an OE row even for a flop). Whatever remains -- the register's D or the buffer's
-    data cone -- is resolved as an ordinary SOP."""
+    data cone -- is resolved as an ordinary SOP.
+
+    `pad_read`: the design also reads this pin. A registered cell feeds back its
+    flip-flop, not its pin, so a register behind the buffer cannot live in this
+    cell: the pin becomes a combinational copy of the flip-flop's own pin, or,
+    with no such pin, it is refused."""
     oe_term = None
     registered = False
     clock_pin = None
@@ -307,12 +317,23 @@ def _resolve_output_bit(label, net, nm, drv, pinmap):
     if not isinstance(net, str):
         cell = drv.get(net)
         ctype = cell["type"] if cell else None
-        if ctype in ("$_TBUF_", "$tribuf"):      # tri-state buffer (outermost)
+        buffered = ctype in ("$_TBUF_", "$tribuf")
+        if buffered:                             # tri-state buffer (outermost)
             net, en_net = _tbuf_data_enable(cell, net)
             oe_term = _resolve_oe(label, en_net, nm, drv, pinmap)
             cell = drv.get(net)                  # ...may sit in front of a register
             ctype = cell["type"] if cell else None
-        if ctype in ("$_DFF_P_", "$_DFF_PP0_", "$_DFF_PP1_", "$_SDFF_PP1_"):
+        if buffered and pad_read and ctype in LEGACY_DFFS:
+            own = nm.get(net)
+            if own in pinmap and own != label:
+                return Out([[(pinmap[own][0], False)]], False, oe_term, False,
+                           None, None, None, False)
+            sys.exit(f"assemble: {label!r} is read back from its pin, but the "
+                     f"flip-flop behind its tri-state has no pin of its own. A "
+                     f"registered cell feeds back its flip-flop, not its pin: give "
+                     f"the flip-flop an output pin, and {label} becomes a "
+                     f"tri-state copy of it.")
+        if ctype in LEGACY_DFFS:
             registered = True                    # C=clock, D=data, R=reset/set/preset
             clk_net = cell["connections"]["C"][0]
             signame = nm.get(clk_net)
@@ -320,11 +341,12 @@ def _resolve_output_bit(label, net, nm, drv, pinmap):
                 sys.exit(f"assemble: {label!r} register clock net {clk_net} "
                          f"({signame}) has no pin assignment (declare it 'clk')")
             clock_pin = pinmap[signame][0]
-            if ctype in ("$_DFF_PP0_", "$_DFF_PP1_"):   # async reset/set -> AR
-                async_set = ctype == "$_DFF_PP1_"
+            if ctype in ASYNC_DFFS:              # async reset/set -> AR
+                async_set = ctype.endswith("1_")
                 async_reset = _resolve_control(
                     label, cell["connections"]["R"][0], nm, drv, pinmap,
-                    "async set" if async_set else "async reset", "AR")
+                    "async set" if async_set else "async reset", "AR",
+                    active_low=ctype.startswith("$_DFF_PN"))
             elif ctype == "$_SDFF_PP1_":         # sync preset-to-1 -> SP
                 sync_preset = _resolve_control(label, cell["connections"]["R"][0],
                                                nm, drv, pinmap, "sync preset", "SP")
@@ -333,9 +355,8 @@ def _resolve_output_bit(label, net, nm, drv, pinmap):
     if async_set:
         # There is no async PRESET on a GAL: AR only ever clears the flop to 0. But
         # the OLMC's S0 (XOR) fuse sits DOWNSTREAM of the register, so a flop
-        # holding !Q behind an active-low
-        # output reads 1 at the pin when AR fires. That is the async set, on one
-        # macrocell. Cover !D and force the output active-low; `inverted` already
+        # holding !Q behind an active-low output reads 1 at the pin when AR fires.
+        # That is the async set, on one macrocell. Cover !D and force the output active-low; `inverted` already
         # means "the array plane holds the complement of the pad", which for a
         # registered output is exactly what the flop stores.
         if not inverted:
@@ -345,13 +366,15 @@ def _resolve_output_bit(label, net, nm, drv, pinmap):
                sync_preset, async_set)
 
 
-LEGACY_DFFS = ("$_DFF_P_", "$_DFF_PP0_", "$_DFF_PP1_", "$_SDFF_PP1_")
+# The register shapes a GAL takes. An async reset or set, either polarity, is the
+# 22V10's one AR product term; an active-low control is its complement.
+ASYNC_DFFS = ("$_DFF_PP0_", "$_DFF_PP1_", "$_DFF_PN0_", "$_DFF_PN1_")
+LEGACY_DFFS = ("$_DFF_P_",) + ASYNC_DFFS + ("$_SDFF_PP1_",)
 
 
 def refuse_cpld_registers(mod, pinmap, dev):
-    """A GAL/22V10 register is rising-edge, has an active-high reset only, and
-    drives a pin. Refuse anything else by name here -- an unpeeled flip-flop would
-    otherwise be read as a wire."""
+    """A GAL/22V10 register is rising-edge and drives a pin. Refuse anything else
+    by name here -- an unpeeled flip-flop would otherwise be read as a wire."""
     nm = net_names(mod)
     port_nets = {b for p in mod["ports"].values() for b in p["bits"]}
     for c in mod["cells"].values():               # a register behind a tri-state
@@ -366,9 +389,8 @@ def refuse_cpld_registers(mod, pinmap, dev):
         q = c["connections"]["Q"][0]
         name = nm.get(q, q)
         if t not in LEGACY_DFFS:
-            sys.exit(f"assemble: {name!r} is a {t} (falling-edge clock or active-low "
-                     f"async control); the {dev.NAME} register is rising-edge with an "
-                     f"active-high reset only.")
+            sys.exit(f"assemble: {name!r} is a {t} (falling-edge clock); the "
+                     f"{dev.NAME} register is clocked on the rising edge.")
         if q not in port_nets and name not in pinmap:
             sys.exit(f"assemble: register {name!r} has no pin; the {dev.NAME} has no "
                      f"buried flip-flops.")
@@ -381,13 +403,20 @@ def extract_outputs(mod, pinmap):
     D-flip-flop; its Q feeds back like any I/O pin."""
     nm = net_names(mod)
     drv = output_drivers(mod)
+    read = set()                     # nets some cell reads
+    for c in mod["cells"].values():
+        for port, d in c.get("port_directions", {}).items():
+            if d == "input":
+                read.update(b for b in c["connections"][port] if not isinstance(b, str))
     out = {}
     for pn, p in mod["ports"].items():
         if p["direction"] not in ("output", "inout"):
             continue
+        others = {b for qn, q in mod["ports"].items() if qn != pn for b in q["bits"]}
         for i, b in enumerate(p["bits"]):
             label = f"{pn}[{i}]" if len(p["bits"]) > 1 else pn
-            out[label] = _resolve_output_bit(label, b, nm, drv, pinmap)
+            out[label] = _resolve_output_bit(label, b, nm, drv, pinmap,
+                                             pad_read=b in read or b in others)
     return out
 
 
